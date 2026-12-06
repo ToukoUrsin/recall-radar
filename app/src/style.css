@@ -76,6 +76,7 @@ blockquote{margin:0 0 10px;padding:2px 0 2px 12px;border-left:2px solid var(--li
 .prf2{margin-top:28px} .tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)} .tbl th,.tbl td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .tbl th:first-child,.tbl td:first-child{text-align:left} .tbl th{font-weight:600;color:var(--muted);font-size:12px} .tbl tr.b td{font-weight:650}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;font-size:15px;line-height:1.55} .cols p,.cols ul{margin:0 0 10px} .cols ul{padding-left:18px} code{background:#EEECE6;padding:1px 6px;border-radius:6px;font-size:13px}
 .err{padding:80px 24px;text-align:center}
+.live .dot.off{background:#9A9EA5;box-shadow:none}
 .live-src{font-size:12px;color:var(--muted);margin:-2px 0 6px;font-variant-numeric:tabular-nums}
 .hood{margin-top:40px} .bt-ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0} .bt-ctl input{flex:1;min-width:160px;accent-color:#D93F45} .bt-h{width:100%;font-size:15px} .red{color:var(--redInk)}
 .bt-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
