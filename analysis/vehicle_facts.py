@@ -26,7 +26,13 @@ r['mmy'] = r.MAKETXT.str.upper().str.strip() + '|' + r.MODELTXT.str.upper().str.
 r = r[r.mmy.isin(want.keys())].copy()
 r['zone'] = r.COMPNAME.map(zone).fillna('other')
 r['date'] = pd.to_datetime(r.RCDATE, format='%Y%m%d').dt.strftime('%Y-%m-%d')
-r['desc'] = r.DESC_DEFECT.fillna('').str.slice(0, 600)
+def _fx(s):
+    for enc in ('latin-1', 'cp1252'):
+        try: s2 = s.encode(enc).decode('utf-8')
+        except (UnicodeEncodeError, UnicodeDecodeError): continue
+        if s2 != s: return s2
+    return s
+r['desc'] = r.DESC_DEFECT.fillna('').map(_fx).str.slice(0, 600)
 rc = {}
 for _, x in r.sort_values('RCDATE').drop_duplicates(['CAMPNO', 'mmy', 'zone']).iterrows():
     rc.setdefault(x.mmy, []).append([x.CAMPNO, x.date, x.zone, (x.COMPNAME or '')[:90], x.desc, int(pd.to_numeric(x.POTAFF, errors='coerce') or 0), x.INFLUENCED_BY])

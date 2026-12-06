@@ -28,7 +28,7 @@ function shell(active: string, body: string) {
 async function home() {
   const N = await getNumbers(); const v = await getVehicle(N.flagship.slug);
   const F = N.flagship, yd = v.years[F.year], z = yd.zones[F.zone];
-  const ri = monthOf(F.recall_date), END = ri + 1, f0 = monthOf(F.first_flag_issued) - 1;
+  const ri = monthOf(F.recall_date), END = ri + 1, f0 = monthOf(F.first_heldout_flag_issued || F.first_flag_issued) - 1;
   const counts = new Array(END + 1).fill(0); z.c.forEach(([i, n]) => { if (i <= END) counts[i] = n; });
   const flags = new Set((z.f || []).filter((i) => i < ri));
   const ex = (z.ex || []).map((e) => ({ m: monthOf(e[1].slice(0, 4) + '-' + e[1].slice(4, 6)), d: e[1], t: e[2] })).filter((e) => e.m <= ri);
@@ -37,6 +37,8 @@ async function home() {
   // the story's flag: the first held-out test list (ranks: [issued, model rank, count rank, label, rows]) where it made the top 100
   const pre = (F.ranks || []).filter((x: any[]) => x[0] < F.recall_date), first = pre.find((x: any[]) => x[1] <= 100);
   const S = { issued: first[0], mr: first[1], cr: first[2], on: pre.filter((x: any[]) => x[1] <= 100).length, n: pre.length, before: counts.slice(0, monthOf(first[0])).reduce((a: number, b: number) => a + b, 0), months: Math.floor((Date.parse(F.recall_date) - Date.parse(first[0])) / 864e5 / 30.44) };
+  const INV: [string, string][] = F.investigations || [];
+  const PRIOR = [...new Map(yd.recalls.filter((x) => x[2] === F.zone && x[1] < F.recall_date && x[0] !== F.campno).map((x) => [x[0], x])).values()];
   shell('home', h`
   <section class="hero">
     <div class="hero-copy">
@@ -63,11 +65,12 @@ async function home() {
     <div class="facts">
       <div><b>#${S.mr}</b><span>on the ${monthLabel(monthOf(S.issued), true)} list, in the held-out test. Ranking by complaint count put it #${S.cr}.</span></div>
       <div><b>${S.on} of ${S.n}</b><span>held-out monthly lists it was on before the recall</span></div>
-      <div><b>${fmtN(S.before)}</b><span>complaints filed when it made that list; the recall came ${S.months} months later</span></div>
+      <div><b>${S.months} months</b><span>from that list to the recall${INV.length && INV[0][1] < S.issued ? `. NHTSA had opened a query on this part ${Math.round((Date.parse(S.issued) - Date.parse(INV[0][1])) / 864e5 / 7)} weeks before the list` : ''}</span></div>
     </div>
+    <p class="muted fine facts-note">${INV.length ? `NHTSA's own investigations of this part: ${INV.map(([a, d]) => `${a.slice(0, 4)}-${a.slice(4)} (opened ${fmtDate(d)})`).join(', ')}. ` : ''}${PRIOR.length ? `It had ${PRIOR.length === 1 ? 'one earlier recall' : PRIOR.length + ' earlier recalls'} on this part (${PRIOR.map((x) => `${campLabel(x[0])}, ${monthLabel(monthOf(x[1]), true)}`).join('; ')}), which the model counts as recall history. ` : ''}${N.before_investigation ? `Across the whole test, ${fmtN(N.before_investigation.hits_without_prior_investigation.model)} flags became recalls before NHTSA had opened any investigation of that part; ranking by complaint count found ${fmtN(N.before_investigation.hits_without_prior_investigation.count)}.` : ''}</p>
   </section>
   <section class="strip">
-    <div class="strip-main"><div class="big">${pct(P.model)}</div><p>of the cars on each month's top-100 list got a recall on that part within a year, in a test on 2023–2025 the model never saw. Ranking by most complaints: <b>${pct(P.count)}</b>. The same model without the complaints: <b>${pct(P.no_complaints)}</b>.</p></div>
+    <div class="strip-main"><div class="big">${pct(P.model)}</div><p>of the cars on each month's top-100 list got a recall on that part within a year, in a test on 2023–2025 the model never saw. Ranking by most complaints: <b>${pct(P.count)}</b>. The same model without the complaints: <b>${pct(P.no_complaints)}</b>.${N.before_investigation ? ` On parts NHTSA had not yet investigated: <b>${pct(N.before_investigation.precision_pct.model)}</b> against ${pct(N.before_investigation.precision_pct.count)} by complaint count.` : ''}</p></div>
     <div class="strip-side"><p>It is a lead, not a verdict: most flags do not become recalls, and most recalls never show up in complaints first. <a href="#/proof">How we tested it →</a></p></div>
   </section>`);
   // timeline
@@ -289,7 +292,7 @@ async function proof() {
       ${S.concat([['surprise', 'Sudden jump in complaints', ''] as any]).map(([k, l]) => `<tr class="${k === 'model' ? 'b' : ''}"><td>${l}</td><td>${pct(P25[k])}</td><td>${pct(P50[k])}</td><td>${pct(P[k])}</td><td>${A[k].toFixed(3)}</td></tr>`).join('')}
     </tbody></table>
     <div class="cols">
-      <div><h3>What it caught</h3><p>Of ${fmtN(C.campaigns)} vehicle recalls in the test window, ${fmtN(C.flagged_before)} had their car and part on a top-100 list before the recall date, a median of ${Math.round(C.median_lead_days)} days ahead. The other ${fmtN(C.campaigns - C.flagged_before)} gave no visible warning in complaints: many recalls come from factory tests and supplier reports, not drivers.</p>${N.never_recalled ? `<h3>New problems only</h3><p>Re-ranked among car-parts NHTSA had never recalled before, each month's top 100 got a first recall within a year ${pct(N.never_recalled.precision_pct.model)} of the time, against ${pct(N.never_recalled.precision_pct.count)} for complaint count (+${N.never_recalled.ci95_vs_count_pts[0]} to +${N.never_recalled.ci95_vs_count_pts[1]} points, 95% bootstrap) and ${pct(N.never_recalled.precision_pct.no_complaints)} for the same model without complaints. Here the complaints carry more of the result.</p>` : ''}</div>
+      <div><h3>What it caught</h3><p>Of ${fmtN(C.campaigns)} vehicle recalls in the test window, ${fmtN(C.flagged_before)} had their car and part on a top-100 list before the recall date, a median of ${Math.round(C.median_lead_days)} days ahead. The other ${fmtN(C.campaigns - C.flagged_before)} gave no visible warning in complaints: many recalls come from factory tests and supplier reports, not drivers.</p>${N.never_recalled ? `<h3>New problems only</h3><p>Re-ranked among car-parts NHTSA had never recalled before, each month's top 100 got a first recall within a year ${pct(N.never_recalled.precision_pct.model)} of the time, against ${pct(N.never_recalled.precision_pct.count)} for complaint count (+${N.never_recalled.ci95_vs_count_pts[0]} to +${N.never_recalled.ci95_vs_count_pts[1]} points, 95% bootstrap) and ${pct(N.never_recalled.precision_pct.no_complaints)} for the same model without complaints. Here the complaints carry more of the result.</p>` : ''}${N.before_investigation ? `<h3>Before NHTSA looks</h3><p>NHTSA opens its own investigations (recall queries, preliminary evaluations, engineering analyses), listed in its public investigations file. Leaving out every car-part NHTSA had already opened an investigation on before the list date, each month's top 100 got a recall within a year ${pct(N.before_investigation.precision_pct.model)} of the time, against ${pct(N.before_investigation.precision_pct.count)} for complaint count (+${N.before_investigation.ci95_vs_count_pts[0]} to +${N.before_investigation.ci95_vs_count_pts[1]} points, 95% bootstrap) and ${pct(N.before_investigation.precision_pct.no_complaints)} for the model without complaints. On the normal lists, ${fmtN(N.before_investigation.hits_without_prior_investigation.model)} of the ${fmtN(N.n_test_months * 100)} flags became recalls with no NHTSA investigation of that part opened before the list; for complaint count it is ${fmtN(N.before_investigation.hits_without_prior_investigation.count)}.</p>` : ''}</div>
       <div><h3>Limits</h3><ul><li>At the very top (25 per month) it is no better than complaint count (difference ${N.precision_at_25_ci95_vs_count_pts[0]} to +${N.precision_at_25_ci95_vs_count_pts[1]} points).</li><li>Complaints are unverified reports. Matching them to parts uses NHTSA's own component codes, grouped into ${Object.keys(ZONE_NAME).length} areas.</li><li>A recall can cover a part on a car without anyone complaining; a flag is not a finding of a defect.</li><li>Labels follow NHTSA's own component codes. Tesla's Autosteer recall 23V-838 is coded Electrical, so it counts as an Electrical hit, not Driver assist; a recall coded to several part areas counts for each.</li><li>Brand, part, recall history and car age carry most of the model's weight: on average ${N.complaint_share_of_flags_pct ? Math.round(N.complaint_share_of_flags_pct) + '%' : 'a minority'} of what puts a pair on the list comes from complaint signals, and each watch-list card shows its reasons. The complaints are what lift it from ${pct(N.precision_pct.no_complaints)} to ${pct(N.precision_pct.model)}.</li><li>The test scored every model year; Check a car covers 2012 and newer.</li><li>US vehicles only.</li></ul></div>
       <div><h3>How it works</h3><p>A gradient-boosted model (LightGBM) trained on Jan 2016 – Nov 2021, scored on ${fmtN(N.n_test_rows)} test rows. Signals: recent and long-run complaint counts, crashes, fires and injuries, how concentrated the complaints are, the car's age and recall history, and complaints about the same part on sister years and the same brand. Features use only complaints filed up to each month; labels start the next day.</p>
       <p>Reproduce: <code>python3 analysis/export.py</code> in the <a href="https://github.com/ToukoUrsin/recall-radar" target="_blank" rel="noopener">repository</a>. It downloads NHTSA's public flat files and writes every number on this site to numbers.json.</p></div>
@@ -416,16 +419,18 @@ async function fleetPage() {
   for (const r of W.watch) { if (seen.has(r.make) || r.n12 < 10 || +r.year > 2026) continue; seen.add(r.make); sample.splice(1 + seen.size * 2, 0, `${r.year} ${title(r.make)} ${title(r.model)}`); if (seen.size >= 3) break; }
   shell('fleet', h`<section class="page-head"><h1 class="h-page">Check a fleet</h1>
     <p class="muted">Paste up to 50 vehicles, one per line: a 17-character VIN or "year make model". VINs are decoded by NHTSA's public vPIC service and not stored. You get each car's parts on this month's watch list and its recall record.</p>
-    <textarea id="fleetIn" rows="8" spellcheck="false" placeholder="1FTFW1E50MFA00000\n2021 Tesla Model Y"></textarea>
+    <textarea id="fleetIn" rows="8" spellcheck="false" placeholder="1FTFW1E50MFA00000\n2021 Tesla Model Y\nHonda Accord 2019"></textarea>
     <div class="fleet-actions"><button class="btn primary" id="fleetGo">Check</button><button class="btn ghost" id="fleetSample">Try a sample fleet</button><span class="muted fine" id="fleetMsg"></span></div></section>
     <section id="fleetOut"></section>`);
   const ta = document.getElementById('fleetIn') as HTMLTextAreaElement, out = document.getElementById('fleetOut')!, msg = document.getElementById('fleetMsg')!;
+  const go = document.getElementById('fleetGo') as HTMLButtonElement; let busy = false;
   const findCar = (yr: string, mkTxt: string, mdTxt: string) => {
     const mk = list.find(([m]) => key(m) === key(mkTxt)); if (!mk) return undefined;
     const md = mk[1].find(([m]) => key(m) === key(mdTxt)) || mk[1].find(([m]) => key(mdTxt).startsWith(key(m)) || key(m).startsWith(key(mdTxt)));
     return md ? { mk: mk[0], md: md[0], sl: md[1], yr, has: md[2].includes(yr) } : undefined;
   };
-  const parseLine = (s: string) => {
+  const parseLine = (s0: string) => {
+    const y2 = s0.match(/^(.+?)\s+((?:19|20)\d\d)$/); const s = y2 ? `${y2[2]} ${y2[1]}` : s0;   // also "make model year"
     const m = s.match(/^((?:19|20)\d\d)\s+(.+)$/); if (!m) return undefined;
     const rest = m[2].trim(), up = key(rest);
     const mk = [...list].sort((a, b) => b[0].length - a[0].length).find(([x]) => up.startsWith(key(x))); if (!mk) return undefined;
@@ -433,8 +438,10 @@ async function fleetPage() {
     return findCar(m[1], mk[0], rest.slice(i).trim());
   };
   const run = async () => {
-    const lines = ta.value.split(/\n/).map((s) => s.trim()).filter(Boolean).slice(0, 50);
-    if (!lines.length) { msg.textContent = 'Paste at least one VIN or "year make model" line.'; return; }
+    const all = ta.value.split(/\n/).map((s) => s.trim()).filter(Boolean), lines = all.slice(0, 50);
+    if (busy) return; busy = true; go.disabled = true;
+    try { sessionStorage.setItem('fleetIn', ta.value); } catch {}
+    if (!lines.length) { msg.textContent = 'Paste at least one VIN or "year make model" line.'; busy = false; go.disabled = false; return; }
     msg.textContent = 'Checking…';
     const rows: FleetRow[] = lines.map((input) => ({ input }));
     const vins = rows.filter((r) => /^[A-HJ-NPR-Z0-9]{17}$/i.test(r.input));
@@ -453,9 +460,10 @@ async function fleetPage() {
       r.recalls = new Set(yd.recalls.map((x) => x[0])).size; r.complaints = yd.total;
     }));
     const flagged = rows.filter((r) => r.flags?.length).length, ok = rows.filter((r) => r.car).length;
-    msg.textContent = '';
+    msg.textContent = all.length > 50 ? `Checked the first 50 of ${all.length} lines.` : '';
+    busy = false; go.disabled = false;
     out.innerHTML = `<p class="fleet-sum"><b>${flagged} of ${ok}</b> vehicles have a part on this month's watch list${ok < rows.length ? ` · ${rows.length - ok} not matched` : ''}.</p>
-      <table class="fleet"><thead><tr><th>Vehicle</th><th>On the watch list now</th><th>NHTSA recalls</th><th>Complaints</th></tr></thead><tbody>${rows.map((r) => r.car ? `<tr class="${r.flags?.length ? 'hot' : ''}"><td><a href="#/car/${r.car.sl}/${r.car.yr}">${r.car.yr} ${esc(title(r.car.mk))} ${esc(title(r.car.md))}</a>${r.vin ? `<div class="muted fine">VIN …${esc(r.vin.slice(-6))}</div>` : ''}</td><td>${r.flags!.length ? r.flags!.map((f) => `<span class="chip hot">${ZONE_NAME[f.z] || f.z} #${f.rank}</span>`).join(' ') : '<span class="muted">No</span>'}</td><td>${r.recalls}</td><td>${fmtN(r.complaints!)}</td></tr>` : `<tr class="miss"><td>${esc(r.input.slice(0, 40))}</td><td colspan="3" class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody></table>
+      <div class="fleet-wrap"><table class="fleet"><thead><tr><th>Vehicle</th><th>On the watch list now</th><th>NHTSA recalls</th><th>Complaints</th></tr></thead><tbody>${rows.map((r) => r.car ? `<tr class="${r.flags?.length ? 'hot' : ''}"><td><a href="#/car/${r.car.sl}/${r.car.yr}">${r.car.yr} ${esc(title(r.car.mk))} ${esc(title(r.car.md))}</a>${r.vin ? `<div class="muted fine">VIN …${esc(r.vin.slice(-6))}</div>` : ''}</td><td>${r.flags!.length ? r.flags!.map((f) => `<span class="chip hot">${ZONE_NAME[f.z] || f.z} #${f.rank}</span>`).join(' ') : '<span class="muted">No</span>'}</td><td>${r.recalls}</td><td>${fmtN(r.complaints!)}</td></tr>` : `<tr class="miss"><td>${esc(r.input.slice(0, 40))}</td><td colspan="3" class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody></table></div>
       <p><button class="btn ghost" id="fleetCsv">Download CSV</button></p>
       <p class="muted fine">"#12" is the part's rank on this month's top 100. Recalls are every NHTSA campaign for that model year; check open recalls for one vehicle with its VIN at nhtsa.gov/recalls.</p>`;
     document.getElementById('fleetCsv')!.onclick = () => {
@@ -464,8 +472,9 @@ async function fleetPage() {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'fleet-check.csv'; a.click();
     };
   };
-  document.getElementById('fleetGo')!.onclick = run;
+  go.onclick = run;
   document.getElementById('fleetSample')!.onclick = () => { ta.value = sample.join('\n'); run(); };
+  try { const saved = sessionStorage.getItem('fleetIn'); if (saved) { ta.value = saved; run(); } } catch {}
 }
 
 async function route() {
@@ -477,6 +486,8 @@ async function route() {
     else if (page === 'proof') await proof();
     else if (page === 'lot') await lotPage();
     else if (page === 'fleet') await fleetPage();
+    else if (page === 'check') await carPage();
+    else if (page === 'watch') await radar();
     else await home();
   } catch (e) {
     console.error(e);

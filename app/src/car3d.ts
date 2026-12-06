@@ -216,7 +216,8 @@ export class CarView {
     for (const [z, lab] of this.labels) {
       const s = this.spots.get(z); if (!s || !s.glows.length) continue;
       const p = s.glows[0].position.clone().project(this.camera);
-      lab.style.transform = `translate(${((p.x + 1) / 2) * w}px, ${((1 - p.y) / 2) * h}px)`;
+      const x = Math.max(4, Math.min(((p.x + 1) / 2) * w, w - lab.offsetWidth - 4)); // keep the whole label inside the view on narrow screens
+      lab.style.transform = `translate(${x}px, ${((1 - p.y) / 2) * h}px)`;
     }
   }
 

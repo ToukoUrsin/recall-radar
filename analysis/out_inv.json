@@ -1,0 +1,9 @@
+{
+ "hits": 777,
+ "hits_no_prior_zone_investigation": 464,
+ "hits_no_prior_car_investigation": 238,
+ "flags": 3500,
+ "flags_no_prior_zone_investigation": 2729,
+ "pct_hits_before_investigation": 59.7,
+ "precision_flags_without_investigation_pct": null
+}

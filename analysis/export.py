@@ -4,6 +4,13 @@ exec(open('analysis/model.py').read())
 lgb_model = model   # backtest_month.py reuses the name 'model' for a dict
 import numpy as np, pandas as pd
 from zones import ZONE_NAME
+def fixenc(s):
+    # NHTSA's files are UTF-8 text read as latin-1: undo that so quotes show ’ not â
+    for enc in ('latin-1', 'cp1252'):
+        try: s2 = s.encode(enc).decode('utf-8')
+        except (UnicodeEncodeError, UnicodeDecodeError): continue
+        if s2 != s: s = s2; break
+    return re.sub(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}', '[email]', s)   # owners sometimes paste addresses
 OUT = 'app/public/data'; os.makedirs(OUT + '/v', exist_ok=True)
 APP_M0 = mi(2019, 1)
 mcur = NM - 2   # last complete month
@@ -21,7 +28,7 @@ for m in range(mi(2022, 1), mcur + 1):
         for rank, j in enumerate(order):
             cur_p[int(ix[j])] = float(pr[j]); cur_rank[int(ix[j])] = rank + 1
 # ---- recalls per car
-r['desc'] = r.DESC_DEFECT.fillna('').str.slice(0, 600)
+r['desc'] = r.DESC_DEFECT.fillna('').map(fixenc).str.slice(0, 600)
 rc_by_mmy = {}
 for _, row in r[r.rc >= pd.Timestamp('2017-01-01')].drop_duplicates(['CAMPNO', 'mmy', 'zone']).iterrows():
     rc_by_mmy.setdefault(row.mmy, []).append([row.CAMPNO, str(row.rc.date()), row.zone, (row.COMPNAME or '')[:90], row.desc, int(pd.to_numeric(row.POTAFF, errors='coerce') or 0), row.INFLUENCED_BY])
@@ -29,7 +36,8 @@ for _, row in r[r.rc >= pd.Timestamp('2017-01-01')].drop_duplicates(['CAMPNO', '
 keep_cells = set(flag_months) | {ci for ci, rk in cur_rank.items() if rk <= 300}
 c['txt'] = c.CDESCR.fillna('').str.replace(r'\s+', ' ', regex=True).str.slice(0, 420)
 ex = {}
-cc = c[c.cell.isin(keep_cells)].sort_values('LDATE')
+cc = c[c.cell.isin(keep_cells)].sort_values('LDATE').copy()
+cc['txt'] = cc.txt.map(fixenc)
 for ci, g in cc.groupby('cell'):
     fm = flag_months.get(ci)
     first_flag = mstart(fm[0] - 1) if fm else None   # first day of the flag month
@@ -125,6 +133,7 @@ json.dump(nums, open('numbers.json', 'w'), indent=1)
 exec(open('analysis/flagship.py').read())
 exec(open('analysis/backtest_month.py').read())
 exec(open('analysis/extra.py').read())   # never-recalled precision, count-missed cases, reasons per flag
+exec(open('analysis/extra2.py').read())   # flags made before NHTSA opened an investigation; clean held-out cases
 exec(open('analysis/vehicle_facts.py').read())   # per-car complaint totals and full recall history
 print(json.dumps({k: v for k, v in nums.items() if k != 'monthly_precision_at_100_pct'}, indent=1))
 print('showcase top:', json.dumps(cand[:12], indent=1)[:5000])

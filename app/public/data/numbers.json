@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:48Z",
+ "generated_at": "2026-12-06T21:00Z",
  "data_as_of": "2026-11",
  "complaints_used": 981437,
  "cars_zones_tracked": 93460,
@@ -13,7 +13,7 @@
  "precision_pct": {
   "model": 22.2,
   "count": 15.2,
-  "surprise": 14.2,
+  "surprise": 14.1,
   "no_complaints": 16.0
  },
  "precision_ci95_vs_count_pts": [
@@ -106,7 +106,7 @@
    15.0,
    13.0,
    14.0,
-   12.0,
+   13.0,
    11.0,
    9.0,
    10.0,
@@ -120,7 +120,7 @@
    13.0,
    11.0,
    20.0,
-   25.0,
+   24.0,
    21.0,
    17.0,
    18.0,
@@ -145,7 +145,7 @@
    12.0,
    12.0,
    12.0,
-   10.0,
+   9.0,
    10.0,
    9.0,
    9.0,
@@ -218,11 +218,6 @@
   "recall_date": "2024-01-19",
   "units_affected": 1889110,
   "influenced_by": "ODI",
-  "first_flag_issued": "2023-01-01",
-  "months_flagged_before_recall": 12,
-  "lists_before_recall": 13,
-  "days_flag_to_recall": 383,
-  "complaints_before_first_flag": 28,
   "complaints_before_recall": 74,
   "complaints_since_2019": 286,
   "ranks": [
@@ -471,6 +466,21 @@
     1,
     3413
    ]
+  ],
+  "heldout_lists_before_recall": 12,
+  "heldout_flagged_before_recall": 11,
+  "first_heldout_flag_issued": "2023-03-01",
+  "days_heldout_flag_to_recall": 324,
+  "first_investigation_opened": "2022-12-16",
+  "investigations": [
+   [
+    "AQ22003",
+    "2022-12-16"
+   ],
+   [
+    "PE23001",
+    "2023-01-27"
+   ]
   ]
  },
  "feature_use_pct": [
@@ -606,8 +616,8 @@
   "precision_pct": {
    "model": 14.8,
    "count": 11.5,
-   "surprise": 11.0,
-   "no_complaints": 10.7
+   "surprise": 11.1,
+   "no_complaints": 10.6
   },
   "ci95_vs_count_pts": [
    0.5,
@@ -622,5 +632,24 @@
   "cells": 194,
   "never_recalled": 63
  },
- "complaint_share_of_flags_pct": 14.1
+ "complaint_share_of_flags_pct": 14.1,
+ "before_investigation": {
+  "precision_pct": {
+   "model": 17.0,
+   "count": 9.0,
+   "surprise": 7.9,
+   "no_complaints": 14.7
+  },
+  "ci95_vs_count_pts": [
+   6.1,
+   9.7
+  ],
+  "hits_without_prior_investigation": {
+   "model": 464,
+   "count": 153,
+   "surprise": 121,
+   "no_complaints": 431
+  }
+ },
+ "clean_hits": 56
 }
