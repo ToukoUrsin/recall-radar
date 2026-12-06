@@ -8,6 +8,7 @@ let view: { dispose?: () => void } = {};
 let carMod: Promise<typeof import('./car3d')> | null = null;
 const car3d = () => (carMod ??= import('./car3d'));
 const h = (s: TemplateStringsArray, ...v: unknown[]) => s.reduce((a, x, i) => a + x + (i < v.length ? String(v[i] ?? '') : ''), '');
+const redact = (s: string) => s.replace(/\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}\b/gi, '[VIN]');
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const pct = (x: number) => `${x.toFixed(1)}%`;
 // NHTSA complaint text is often all caps: show it in sentence case
@@ -38,7 +39,7 @@ async function home() {
     <div class="hero-copy">
       <div class="eyebrow">${fmtN(N.complaints_used)} owner complaints · ${fmtN(N.coverage.campaigns)} recalls checked</div>
       <h1>Owners report the defect. The recall comes later.</h1>
-      <p class="lede">Recall Radar reads every complaint US drivers file with the federal safety regulator (NHTSA) and flags, each month, the 100 car-and-part pairs most likely to be recalled within a year.</p>
+      <p class="lede">Recall Radar reads the complaints US drivers file with the federal safety regulator (NHTSA), together with each car's recall history, and flags, each month, the 100 car-and-part pairs most likely to be recalled within a year.</p>
       <div class="cta"><a class="btn primary" href="#/car">Check your car</a><a class="btn" href="#/radar">See this month's watch list</a></div>
     </div>
     <div class="stage">
@@ -63,7 +64,7 @@ async function home() {
     </div>
   </section>
   <section class="strip">
-    <div class="strip-main"><div class="big">${pct(P.model)}</div><p>of the cars on each month's top-100 list got a recall on that part within a year, in a test on 2023–2025 the model never saw. Ranking by most complaints: <b>${pct(P.count)}</b>.</p></div>
+    <div class="strip-main"><div class="big">${pct(P.model)}</div><p>of the cars on each month's top-100 list got a recall on that part within a year, in a test on 2023–2025 the model never saw. Ranking by most complaints: <b>${pct(P.count)}</b>. The same model without the complaints: <b>${pct(P.no_complaints)}</b>.</p></div>
     <div class="strip-side"><p>It is a lead, not a verdict: most flags do not become recalls, and most recalls never show up in complaints first. <a href="#/proof">How we tested it →</a></p></div>
   </section>`);
   // timeline
@@ -135,9 +136,13 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
   const [I, N] = await Promise.all([getIndex(), getNumbers()]);
   const all = I.makes.flatMap(([mk, ms]) => ms.map(([md, sl, ys, tot]) => ({ mk, md, sl, ys, tot })));
   const cur = slug ? all.find((x) => x.sl === slug) : undefined;
-  if (cur && (!year || !cur.ys.includes(year))) { location.hash = `#/car/${cur.sl}/${cur.ys.find((y) => +y <= 2025) || cur.ys[0]}`; return; }
+  if (cur && (!year || !cur.ys.includes(year))) { const to = cur.ys.find((y) => +y <= 2025) || cur.ys[0]; if (year) sessionStorage.setItem('carNote', `We have no data for the ${year} ${title(cur.mk)} ${title(cur.md)} (we cover model years 2012 and newer with at least 5 complaints). Showing ${to}.`); location.hash = `#/car/${cur.sl}/${to}`; return; }
+  const note = slug && !cur ? `We don't have a car called “${esc(slug)}”. Pick one below.` : sessionStorage.getItem('carNote') || '';
+  sessionStorage.removeItem('carNote');
   const popular = [...all].sort((a, b) => b.tot - a.tot).slice(0, 12);
-  const mkOpts = I.makes.map(([mk]) => `<option ${cur?.mk === mk ? 'selected' : ''}>${esc(mk)}</option>`).join('');
+  const opt = (mk: string) => `<option value="${esc(mk)}" ${cur?.mk === mk ? 'selected' : ''}>${esc(title(mk))}</option>`;
+  const topMakes = I.makes.slice(0, 10).map(([mk]) => mk);
+  const mkOpts = `<optgroup label="Most complaints">${topMakes.map(opt).join('')}</optgroup><optgroup label="All makes A–Z">${I.makes.map(([mk]) => mk).filter((mk) => !topMakes.includes(mk)).sort().map(opt).join('')}</optgroup>`;
   const mdl = cur ? I.makes.find(([mk]) => mk === cur.mk)![1] : [];
   shell('car', h`
   <section class="page-head"><h1 class="h-page">Check a car</h1><p class="muted">Pick a make, model and year. You'll see every part owners complain about, whether Recall Radar flagged it, and what NHTSA recalled. Data through ${monthLabel(I.mcur, true)}.</p>
@@ -146,12 +151,14 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
       <label><span>Model</span><select id="pModel" ${cur ? '' : 'disabled'}><option value="">Choose…</option>${mdl.map(([md, sl]) => `<option value="${sl}" ${sl === cur?.sl ? 'selected' : ''}>${esc(title(md))}</option>`).join('')}</select></label>
       <label><span>Year</span><select id="pYear" ${cur ? '' : 'disabled'}>${(cur?.ys || []).map((y) => `<option ${y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     </div>
+    ${note ? `<p class="carnote">${note}</p>` : ''}
     <p class="muted fine notlisted">Not listed? We include model years 2012 and newer with at least 5 complaints filed since 2015.</p>
     ${cur ? '' : `<div class="popular"><span class="muted">Most complained about:</span>${popular.map((p) => `<a class="pill" href="#/car/${p.sl}">${esc(title(p.mk))} ${esc(title(p.md))}</a>`).join('')}</div>`}
   </section>
   <section id="carBody"></section>`);
   const pMake = document.getElementById('pMake') as HTMLSelectElement, pModel = document.getElementById('pModel') as HTMLSelectElement, pYear = document.getElementById('pYear') as HTMLSelectElement;
   pMake.onchange = () => {
+    if (!pMake.value) { location.hash = '#/car'; return; }
     const ms = I.makes.find(([mk]) => mk === pMake.value)?.[1] || [];
     pModel.disabled = !ms.length; pModel.innerHTML = '<option value="">Choose…</option>' + ms.map(([md, sl]) => `<option value="${sl}">${esc(title(md))}</option>`).join('');
     pYear.disabled = true; pYear.innerHTML = ''; if (ms.length === 1) { pModel.value = ms[0][1]; pModel.onchange!(new Event('change')); }
@@ -178,15 +185,20 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
   const now = zs.filter(([, z]) => z.f?.includes(I.mcur));
   const ever = zs.filter(([, z]) => z.f?.length);
   const name = `${year} ${title(make)} ${title(model)}`;
+  const campMap = new Map<string, { id: string; d: string; zones: string[]; n: number; comp: string }>();
+  yd.recalls.forEach((r) => { const c = campMap.get(r[0]) || { id: r[0], d: r[1], zones: [], n: r[5], comp: r[3] }; if (!c.zones.includes(r[2])) c.zones.push(r[2]); campMap.set(r[0], c); });
+  const camps = [...campMap.values()].sort((a, b) => b.d.localeCompare(a.d));
+  const cut = N.data_as_of.replace('-', '') + '99';
   const maxN = Math.max(1, ...zs.map(([, z]) => z.n));
   el.innerHTML = h`
   <div class="car-grid">
     <div class="car-left">
       <h2 class="car-name">${esc(name)}</h2>
-      <div class="car-sum">${fmtN(yd.total)} complaints since 2015 · ${yd.recalls.length} recall${yd.recalls.length === 1 ? '' : 's'}</div>
+      <div class="car-sum">${fmtN(yd.total)} complaints since 2015 · ${camps.length} recall${camps.length === 1 ? '' : 's'}</div>
       <div class="status ${now.length ? 'hot' : ''}">${now.length ? `<b>On the watch list now:</b> ${now.map(([k]) => ZONE_NAME[k] || k).join(', ')}` : ever.length ? `Not on this month's watch list. Flagged before: ${ever.map(([k]) => ZONE_NAME[k] || k).join(', ')}.` : 'Never on the watch list since scoring began in 2022.'}</div>
       <div class="car3d small" id="car3d"></div>
       <div class="legend"><span><i class="lg red"></i>On the watch list</span><span><i class="lg amber"></i>Many complaints</span><span><i class="lg grey"></i>Few complaints</span></div>
+      <p class="muted fine car3d-note">A generic ${bodyFor(model) === 'suv' ? 'SUV' : bodyFor(model)} shape, not this exact car. Each dot is a part area; bigger means more complaints.</p>
       <div class="live" id="live"><div class="live-h"><span class="dot"></span>New complaints filed with NHTSA after the charts on this page</div><div class="muted">Checking NHTSA…</div></div>
     </div>
     <div class="car-right">
@@ -203,10 +215,11 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
           <div class="z-chips">${chips}</div></summary>
           <div class="z-body">
             ${rcs.map((r) => `<div class="rc"><div class="rc-h">NHTSA recall ${campLabel(r[0])} · ${fmtDate(r[1])} · ${fmtN(r[5])} vehicles</div><div>${esc(r[4] || r[3])}</div></div>`).join('')}
-            ${(z.ex || []).slice(-4).reverse().map((e) => `<blockquote><div class="q-meta">${fmtDate(e[1])}${e[3] ? ' · crash' : ''}${e[4] ? ' · fire' : ''}${e[5] ? ` · ${e[5]} injured` : ''}</div>“${esc(calm(e[2]))}”</blockquote>`).join('') || '<p class="muted">No excerpts kept for this part.</p>'}
+            ${(z.ex || []).filter((e) => String(e[1]) <= cut).slice(-4).reverse().map((e) => `<blockquote><div class="q-meta">${fmtDate(e[1])}${e[3] ? ' · crash' : ''}${e[4] ? ' · fire' : ''}${e[5] ? ` · ${e[5]} injured` : ''}</div>“${esc(redact(calm(e[2])))}”</blockquote>`).join('') || '<p class="muted">No excerpts kept for this part.</p>'}
             <a class="muted small-link" href="https://www.nhtsa.gov/vehicle/${year}/${encodeURIComponent(make)}/${encodeURIComponent(model)}" target="_blank" rel="noopener">All complaints on nhtsa.gov →</a>
           </div></details>`;
       }).join('') : '<p class="muted">No complaints since 2019 for this year.</p>'}</div>
+      ${camps.length ? `<details class="allrc"><summary>All ${camps.length} NHTSA recall${camps.length === 1 ? '' : 's'} for this car</summary><ul>${camps.map((c) => `<li><b>${fmtDate(c.d)}</b> · ${campLabel(c.id)} · ${c.zones.map((z) => ZONE_NAME[z] || 'Other parts').join(', ')} · ${fmtN(c.n)} vehicles<div class="muted fine">${esc(title(c.comp))}</div></li>`).join('')}</ul></details>` : ''}
       <p class="muted fine">Bars: complaints per month since Jan 2019. Red bars and the red strip below: months Recall Radar had this part on its top-100 list (scoring began Jan 2022). Dark lines: recalls.</p>
     </div>
   </div>`;
@@ -215,10 +228,11 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
   const states = (): Record<string, ZoneState> => Object.fromEntries(zs.map(([k, z]) => [k, { level: z.n / maxN, flagged: !!z.f?.includes(I.mcur), recalled: (rcBy.get(k) || []).length > 0, label: labelled.has(k) ? ZONE_NAME[k] : undefined }]));
   car3d().then(async ({ CarView }) => { if (!alive) return; cv = new CarView(document.getElementById('car3d')!, { autoRotate: true, zoom: 1.3 }); await cv.setBody(bodyFor(model)); cv.setZones(states()); });
   el.querySelectorAll('details.zone').forEach((d) => d.addEventListener('toggle', () => { if ((d as HTMLDetailsElement).open) cv?.drop((d as HTMLElement).dataset.z!); }));
+  const liveEl = document.getElementById('live');
   fetch(`/api/live?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${year}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((L) => {
-    const live = document.getElementById('live'); if (!live) return;
-    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)}, after the charts on this page · live</div><div class="live-src">${L.cached ? `Checked api.nhtsa.gov ${Math.max(1, Math.round(L.age_s / 60))} min ago` : `Answered by api.nhtsa.gov in ${fmtN(L.ms)} ms`}</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(String(x.components || '').split(',').map((c: string) => title(c.trim())).join(', '))}</div>“${esc(calm(x.summary))}”</blockquote>`).join('') : L.api_total === 0 ? `<div class="muted">NHTSA's live API lists no complaints at all for this car right now, although its files hold ${fmtN(yd.total)}. It does this for some models, so we can't check for new ones today.</div>` : '<div class="muted">None yet. Checked against NHTSA at most an hour ago.</div>');
-  }).catch(() => { const live = document.getElementById('live'); if (live) live.innerHTML = '<div class="live-h"><span class="dot off"></span>Live check</div><div class="muted">NHTSA\'s live API returned an error for this car (it does this for some models). Everything above comes from NHTSA\'s files and is unaffected.</div>'; });
+    const live = liveEl; if (!alive || !live || !live.isConnected) return;
+    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)}, after the charts on this page · live</div><div class="live-src">${L.cached ? `Checked api.nhtsa.gov ${Math.max(1, Math.round(L.age_s / 60))} min ago` : `Answered by api.nhtsa.gov in ${fmtN(L.ms)} ms`}</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(String(x.components || '').split(',').map((c: string) => title(c.trim())).join(', '))}</div>“${esc(redact(calm(x.summary)))}”</blockquote>`).join('') : L.api_total === 0 ? `<div class="muted">NHTSA's live API lists no complaints at all for this car right now, although its files hold ${fmtN(yd.total)}. It does this for some models, so we can't check for new ones today.</div>` : '<div class="muted">None yet. Checked against NHTSA at most an hour ago.</div>');
+  }).catch(() => { const live = liveEl; if (alive && live?.isConnected) live.innerHTML = '<div class="live-h"><span class="dot off"></span>Live check</div><div class="muted">NHTSA\'s live API gave no answer for this car (it fails for some models, often the ones with the most complaints). Everything above comes from NHTSA\'s files and is unaffected.</div>'; });
   view.dispose = () => { alive = false; cv?.dispose(); };
 }
 
@@ -228,12 +242,13 @@ async function radar() {
   let showAll = false, hideRecalled = false;
   shell('radar', h`<section class="page-head"><h1 class="h-page">This month's watch list</h1>
     <p class="muted">The 100 car-and-part pairs Recall Radar ranks highest for a recall in the next 12 months, using complaints filed through ${monthLabel(monthOf(W.as_of + '-01'), true)}. In the 2023–2025 backtest, ${pct(N.precision_pct.model)} of each month's top 100 got a recall on that part within a year. Treat it as a list of things to watch, not a verdict.</p>
-    <div class="toggles"><label class="toggle"><input type="checkbox" id="nore"> Hide parts NHTSA already recalled on that car</label><label class="toggle"><input type="checkbox" id="all"> Include cars with fewer than 10 complaints in the last 12 months</label></div></section>
+    <div class="toggles"><label class="toggle"><input type="checkbox" id="nore"> Hide parts NHTSA already recalled on that car</label><label class="toggle"><input type="checkbox" id="all"> Include cars with fewer than 10 complaints in the last 12 months</label></div><p class="muted fine wcount" id="wcount"></p></section>
     <section class="watch" id="watch"></section>`);
   const draw = () => {
     const rows = W.watch.filter((r) => (showAll || r.n12 >= 10) && (!hideRecalled || !r.last_recall));
-    document.getElementById('watch')!.innerHTML = rows.map((r) => `<a class="wcard" href="#/car/${r.slug}/${r.year}/${r.zone}">
-      <div class="w-rank">#${r.rank}</div><div class="w-main"><div class="w-car">${r.year} ${esc(title(r.make))} ${esc(title(r.model))}</div><div class="w-zone">${ZONE_NAME[r.zone] || r.zone}</div></div>
+    document.getElementById('wcount')!.textContent = rows.length < W.watch.length ? `Showing ${rows.length} of the top ${W.watch.length}: ${showAll ? '' : 'cars with at least 10 complaints in the last 12 months'}${!showAll && hideRecalled ? ', ' : ''}${hideRecalled ? 'parts not yet recalled' : ''}. Small grey numbers are the rank among all ${W.watch.length}.` : `Showing all ${W.watch.length}.`;
+    document.getElementById('watch')!.innerHTML = rows.map((r, i) => `<a class="wcard" href="#/car/${r.slug}/${r.year}/${r.zone}">
+      <div class="w-rank">#${i + 1}${r.rank !== i + 1 ? `<small>${r.rank}</small>` : ''}</div><div class="w-main"><div class="w-car">${r.year} ${esc(title(r.make))} ${esc(title(r.model))}</div><div class="w-zone">${ZONE_NAME[r.zone] || r.zone}</div></div>
       <div class="w-stats"><span><b>${r.n3}</b> in 3 mo</span><span><b>${r.n12}</b> in 12 mo</span>${r.last_recall ? `<span class="chip done">Recalled ${fmtDate(r.last_recall)}</span>` : ''}</div>
       <div class="w-score" title="Model score"><i style="width:${Math.round(r.p * 100)}%"></i></div></a>`).join('') + `<p class="muted fine">Showing ${rows.length} of ${W.watch.length}. Bar: model score (higher = more likely). "Recalled": NHTSA already recalled this part on this car at some point; the model also counts complaints that keep coming after a recall.</p>`;
   };
@@ -262,7 +277,7 @@ async function proof() {
     </tbody></table>
     <div class="cols">
       <div><h3>What it caught</h3><p>Of ${fmtN(C.campaigns)} vehicle recalls in the test window, ${fmtN(C.flagged_before)} had their car and part on a top-100 list before the recall date, a median of ${Math.round(C.median_lead_days)} days ahead. The other ${fmtN(C.campaigns - C.flagged_before)} gave no visible warning in complaints: many recalls come from factory tests and supplier reports, not drivers.</p></div>
-      <div><h3>Limits</h3><ul><li>At the very top (25 per month) it is no better than complaint count (difference ${N.precision_at_25_ci95_vs_count_pts[0]} to +${N.precision_at_25_ci95_vs_count_pts[1]} points).</li><li>Complaints are unverified reports. Matching them to parts uses NHTSA's own component codes, grouped into ${Object.keys(ZONE_NAME).length} areas.</li><li>A recall can cover a part on a car without anyone complaining; a flag is not a finding of a defect.</li><li>US vehicles only.</li></ul></div>
+      <div><h3>Limits</h3><ul><li>At the very top (25 per month) it is no better than complaint count (difference ${N.precision_at_25_ci95_vs_count_pts[0]} to +${N.precision_at_25_ci95_vs_count_pts[1]} points).</li><li>Complaints are unverified reports. Matching them to parts uses NHTSA's own component codes, grouped into ${Object.keys(ZONE_NAME).length} areas.</li><li>A recall can cover a part on a car without anyone complaining; a flag is not a finding of a defect.</li><li>Labels follow NHTSA's own component codes. Tesla's Autosteer recall 23V-838 is coded Electrical, so it counts as an Electrical hit, not Driver assist; a recall coded to several part areas counts for each.</li><li>Brand, part, recall history and car age carry most of the model's weight. The complaints are what lift it from ${pct(N.precision_pct.no_complaints)} to ${pct(N.precision_pct.model)}.</li><li>The test scored every model year; Check a car covers 2012 and newer.</li><li>US vehicles only.</li></ul></div>
       <div><h3>How it works</h3><p>A gradient-boosted model (LightGBM) trained on Jan 2016 – Nov 2021, scored on ${fmtN(N.n_test_rows)} test rows. Signals: recent and long-run complaint counts, crashes, fires and injuries, how concentrated the complaints are, the car's age and recall history, and complaints about the same part on sister years and the same brand. Features use only complaints filed up to each month; labels start the next day.</p>
       <p>Reproduce: <code>python3 analysis/export.py</code> in the <a href="https://github.com/ToukoUrsin/recall-radar" target="_blank" rel="noopener">repository</a>. It downloads NHTSA's public flat files and writes every number on this site to numbers.json.</p></div>
     </div>
@@ -270,7 +285,7 @@ async function proof() {
   <section class="hood">
     <h2>Every list, every month</h2>
     <p class="muted">These are the actual top-100 lists from the test. Red: NHTSA recalled that part on that car within 12 months of the list. White: it did not (yet). Drag through the months.</p>
-    <div class="bt-ctl"><button class="btn small" id="btPlay">Play</button><input type="range" id="btR" min="0" max="0" value="0"><div class="bt-h" id="btH"></div></div>
+    <div class="bt-ctl"><a class="btn small" href="#/lot">See all ${N.n_test_months} lists as a 3D car lot</a><button class="btn small" id="btPlay">Play</button><input type="range" id="btR" min="0" max="0" value="0"><div class="bt-h" id="btH"></div></div>
     <div class="bt-grid" id="btG"></div>
     <h3 class="fu-h">What the model leans on</h3>
     <p class="muted fine">Share of the model's total gain from each signal. Brand, part and recall history carry the most; complaint signals add the lift shown above.</p>
@@ -305,7 +320,7 @@ async function hood(N: any) {
   const show = (i: number) => {
     const m = B.months[i]; const prev = monthOf(m.issued) - 1;
     hd.innerHTML = `<b>List of ${fmtDate(m.issued)}</b> <span class="muted">(complaints through ${monthLabel(prev, true)})</span> · <b class="red">${m.hits} of 100</b> recalled within a year`;
-    g.innerHTML = m.top.map(([mk, md, yr, z, , hit, sl]) => `<a class="bt ${hit ? 'hit' : ''}" href="${sl ? `#/car/${sl}/${yr}/${z}` : '#'}" title="${esc(`${yr} ${title(mk)} ${title(md)} · ${ZONE_NAME[z] || z}${hit ? ` · recalled${hit[1] ? ' ' + fmtDate(hit[1]) : ''}${hit[0] ? ' (' + campLabel(hit[0]) + ')' : ''}` : ''}`)}"><span>'${yr.slice(2)} ${esc(title(md))}</span><em>${ZONE_NAME[z] || z}</em></a>`).join('');
+    g.innerHTML = m.top.map(([mk, md, yr, z, , hit, sl]) => `<a class="bt ${hit ? 'hit' : ''}" ${sl && +yr >= 2012 ? `href="#/car/${sl}/${yr}/${z}"` : ''} title="${esc(`${yr} ${title(mk)} ${title(md)} · ${ZONE_NAME[z] || z}${hit ? ` · recalled${hit[1] ? ' ' + fmtDate(hit[1]) : ''}${hit[0] ? ' (' + campLabel(hit[0]) + ')' : ''}` : ''}${+yr < 2012 ? ' · scored in the test; no car page before model year 2012' : ''}`)}"><span>'${yr.slice(2)} ${esc(title(md))}</span><em>${ZONE_NAME[z] || z}</em></a>`).join('');
   };
   r.oninput = () => show(+r.value);
   let timer = 0;
@@ -318,6 +333,58 @@ async function hood(N: any) {
   show(0);
 }
 
+// ---------- The backtest as a 3D car lot ----------
+async function lotPage() {
+  const [N, B] = await Promise.all([getNumbers(), getJSON<{ months: { issued: string; top: [string, string, string, string, number, [string, string] | null, string | null][] }[] }>('/data/backtest.json')]);
+  const nM = B.months.length;
+  const cars = B.months.flatMap((m, mi) => m.top.map(([mk, md, yr, z, , hit, sl], rank) => ({ m: mi, rank, mk, md, yr, z, hit, sl, body: bodyFor(md) })));
+  const hitsBy = B.months.map((m) => m.top.filter((t) => t[5]).length);
+  const mon = (i: number) => monthLabel(monthOf(B.months[i].issued), true);
+  const name = (c: { yr: string; md: string; z: string }) => `'${c.yr.slice(2)} ${esc(title(c.md))} · ${ZONE_NAME[c.z] || c.z}`;
+  shell('proof', h`<section class="page-head lot-head"><h1 class="h-page">${nM} lists, ${fmtN(cars.length)} cars</h1>
+    <p class="lede">Each row is one month's top 100 from the backtest, ranked left to right, using only complaints filed before that month. Red: NHTSA recalled that part on that car within a year.</p></section>
+  <section class="lot" id="lot">
+    <div class="lot-hud tl"><div class="lot-k" id="lotK">List of</div><div class="lot-m" id="lotM">${mon(0)}</div><div class="lot-s" id="lotS"></div><div class="lot-tk" id="lotT"></div></div>
+    <div class="lot-hud tr"><div class="lot-k">Recalled within a year</div><div class="lot-big" id="lotC">0</div><div class="lot-s" id="lotC2"></div></div>
+    <div class="lot-hud bl"><span><i class="lg red"></i>Recalled within a year</span><span><i class="lg clay"></i>Not recalled within a year</span></div>
+    <div class="lot-hud br"><span class="muted fine" id="lotHint"></span><button class="btn small" id="lotPlay">Replay</button></div>
+    <div class="lot-tip" id="lotTip" hidden></div>
+  </section>
+  <p class="muted fine lot-foot">Same lists as the month-by-month view on <a href="#/proof">Does it work?</a> Ranking by complaint count instead would have got ${pct(N.precision_pct.count)} recalled.</p>`);
+  const el = document.getElementById('lot')!, $ = (id: string) => document.getElementById(id)!;
+  const { Lot } = await import('./lot');
+  let lot: InstanceType<typeof Lot> | null = null;
+  const hud = ({ row, done }: { row: number; done: boolean }) => {
+    const upto = done ? nM - 1 : row;
+    const caught = hitsBy.slice(0, upto + 1).reduce((a, b) => a + b, 0), total = (upto + 1) * 100;
+    $('lotC').textContent = upto < 0 ? '0' : `${fmtN(caught)} of ${fmtN(total)}`;
+    $('lotC2').textContent = upto < 0 ? '' : `${pct((caught / total) * 100)} of ${upto + 1} ${upto ? 'lists' : 'list'}`;
+    if (done) {
+      $('lotK').textContent = 'All lists'; $('lotM').textContent = `${mon(0)} – ${mon(nM - 1)}`;
+      $('lotS').innerHTML = `Ranking by complaint count instead: ${pct(N.precision_pct.count)}`; $('lotT').innerHTML = '';
+      $('lotHint').textContent = 'Drag to look around. Click a car to open it.';
+    } else if (row >= 0) {
+      $('lotK').textContent = 'List of'; $('lotM').textContent = mon(row);
+      $('lotS').innerHTML = `<b class="red">${hitsBy[row]} of 100</b> recalled within a year`;
+      $('lotT').innerHTML = cars.filter((c) => c.m === row && c.hit).slice(0, 3).map((c) => `<span>${name(c)}</span>`).join('');
+      $('lotHint').textContent = '';
+    }
+  };
+  lot = new Lot(el, cars, nM, hud);
+  view.dispose = () => lot?.dispose();
+  const tip = $('lotTip');
+  lot.onPick = (c, x, y) => {
+    if (!c) { tip.hidden = true; return; }
+    tip.hidden = false; tip.style.transform = `translate(${Math.min(x + 14, el.clientWidth - 280)}px, ${y + 14}px)`;
+    tip.innerHTML = `<b>${c.yr} ${esc(title(c.mk))} ${esc(title(c.md))}</b> · ${ZONE_NAME[c.z] || c.z}<br>#${c.rank + 1} on the ${mon(c.m)} list<br>${c.hit ? `<span class="red">Recalled ${fmtDate(c.hit[1])}${c.hit[0] ? ' (' + campLabel(c.hit[0]) + ')' : ''}</span>` : 'No recall on this part within a year'}${+c.yr < 2012 ? '<br><span class="muted">No car page before model year 2012</span>' : ''}`;
+  };
+  lot.onOpen = (c) => { if (c.sl && +c.yr >= 2012) location.hash = `#/car/${c.sl}/${c.yr}/${c.z}`; };
+  $('lotPlay').onclick = () => lot?.play();
+  hud({ row: -1, done: false });
+  await lot.build();
+  if (!lot.disposed) { if (/hold/.test(location.search)) lot.stage0(); else lot.play(); el.dataset.ready = '1'; }
+}
+
 // ---------- router ----------
 async function route() {
   view.dispose?.(); view = {};
@@ -326,6 +393,7 @@ async function route() {
     if (page === 'car') await carPage(a, b, c);
     else if (page === 'radar') await radar();
     else if (page === 'proof') await proof();
+    else if (page === 'lot') await lotPage();
     else await home();
   } catch (e) {
     console.error(e);

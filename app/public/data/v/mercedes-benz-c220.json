@@ -1,1 +1,1 @@
-{"make":"MERCEDES-BENZ","model":"C220","years":{"2015":{"zones":{"body":{"c":[[90,1],[92,1],[93,1]],"n":3,"p":0.0086,"rank":3235},"powertrain":{"c":[[92,1]],"n":1},"suspension":{"c":[[87,1],[92,3]],"n":4,"p":0.022,"rank":2323}},"recalls":[],"total":8}}}
+{"make":"MERCEDES-BENZ","model":"C220","years":{"2015":{"zones":{"body":{"c":[[90,1],[92,1],[93,1]],"n":3,"p":0.0086,"rank":3235},"powertrain":{"c":[[92,1]],"n":1},"suspension":{"c":[[87,1],[92,3]],"n":4,"p":0.022,"rank":2323}},"recalls":[],"total":9}}}

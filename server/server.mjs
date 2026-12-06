@@ -12,6 +12,7 @@ const [sy, sm] = NUMBERS.data_as_of.split('-').map(Number);
 const SINCE = new Date(Date.UTC(sm === 12 ? sy + 1 : sy, sm % 12, 1));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
 const gzCache = new Map();
+const VIN = /\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}\b/gi; // owners sometimes paste their VIN; never show it
 const liveCache = new Map();
 
 function send(res, code, body, headers = {}) { res.writeHead(code, headers); res.end(body); }
@@ -48,7 +49,7 @@ async function live(q, res) {
     const j = await r.json();
     const items = (j.results || []).map((x) => {
       const [mm, dd, yy] = String(x.dateComplaintFiled || '').split('/');
-      return { odino: x.odiNumber, d: new Date(Date.UTC(+yy, +mm - 1, +dd)), components: x.components, crash: !!x.crash, fire: !!x.fire, injuries: x.numberOfInjuries || 0, summary: String(x.summary || '').slice(0, 420) };
+      return { odino: x.odiNumber, d: new Date(Date.UTC(+yy, +mm - 1, +dd)), components: x.components, crash: !!x.crash, fire: !!x.fire, injuries: x.numberOfInjuries || 0, summary: String(x.summary || '').replace(VIN, '[VIN]').slice(0, 420) };
     }).filter((x) => x.d >= SINCE).sort((a, b) => b.d - a.d)
       .map(({ d, ...x }) => ({ ...x, date: d.toISOString().slice(0, 10) }));
     const body = JSON.stringify({ since: SINCE.toISOString().slice(0, 10), count: items.length, items: items.slice(0, 10), api_total: (j.results || []).length, source: 'api.nhtsa.gov', ms: Date.now() - t0, cached: false });

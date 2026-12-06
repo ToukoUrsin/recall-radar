@@ -1,1 +1,1 @@
-{"make":"NISSAN","model":"NV3500","years":{"2017":{"zones":{"driver_assist":{"c":[[11,1]],"n":1},"electrical":{"c":[[52,1]],"n":1},"engine":{"c":[[4,1],[11,1],[73,1]],"n":3},"powertrain":{"c":[],"n":0},"steering":{"c":[[54,1]],"n":1}},"recalls":[],"total":6}}}
+{"make":"NISSAN","model":"NV3500","years":{"2017":{"zones":{"driver_assist":{"c":[[11,1]],"n":1},"electrical":{"c":[[52,1]],"n":1},"engine":{"c":[[4,1],[11,1],[73,1]],"n":3},"powertrain":{"c":[],"n":0},"steering":{"c":[[54,1]],"n":1}},"recalls":[],"total":19}}}

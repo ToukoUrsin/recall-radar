@@ -123,5 +123,6 @@ json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
 json.dump(nums, open('numbers.json', 'w'), indent=1)
 exec(open('analysis/flagship.py').read())
 exec(open('analysis/backtest_month.py').read())
+exec(open('analysis/vehicle_facts.py').read())   # per-car complaint totals and full recall history
 print(json.dumps({k: v for k, v in nums.items() if k != 'monthly_precision_at_100_pct'}, indent=1))
 print('showcase top:', json.dumps(cand[:12], indent=1)[:5000])

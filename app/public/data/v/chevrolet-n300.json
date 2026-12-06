@@ -1,1 +1,1 @@
-{"make":"CHEVROLET","model":"N300","years":{"2014":{"zones":{"brakes":{"c":[[12,1],[18,2]],"n":3},"electrical":{"c":[[18,1],[20,1]],"n":2},"powertrain":{"c":[[20,1]],"n":1},"steering":{"c":[[18,2],[20,1]],"n":3}},"recalls":[],"total":9}}}
+{"make":"CHEVROLET","model":"N300","years":{"2014":{"zones":{"brakes":{"c":[[12,1],[18,2]],"n":3},"electrical":{"c":[[18,1],[20,1]],"n":2},"powertrain":{"c":[[20,1]],"n":1},"steering":{"c":[[18,2],[20,1]],"n":3}},"recalls":[],"total":5}}}
