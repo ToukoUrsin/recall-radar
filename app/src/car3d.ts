@@ -79,8 +79,8 @@ export class CarView {
   resize() {
     const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
-    const a = w / h; this.camera.fov = 30; this.camera.zoom = this.zoomK * (a < 0.75 ? 0.62 : a < 1.1 ? 0.8 : 1);
-    if (a < 1.1) this.camera.setViewOffset(w, h, 0, -h * 0.12, w, h); else this.camera.clearViewOffset();
+    const a = w / h; this.camera.fov = 30; this.camera.zoom = this.zoomK * (a < 0.75 ? 0.7 : a < 1.1 ? 0.82 : 1);
+    if (a < 1.1) this.camera.setViewOffset(w, h, 0, -h * 0.07, w, h); else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
   }
 

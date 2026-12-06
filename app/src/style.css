@@ -76,6 +76,15 @@ blockquote{margin:0 0 10px;padding:2px 0 2px 12px;border-left:2px solid var(--li
 .prf2{margin-top:28px} .tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)} .tbl th,.tbl td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .tbl th:first-child,.tbl td:first-child{text-align:left} .tbl th{font-weight:600;color:var(--muted);font-size:12px} .tbl tr.b td{font-weight:650}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;font-size:15px;line-height:1.55} .cols p,.cols ul{margin:0 0 10px} .cols ul{padding-left:18px} code{background:#EEECE6;padding:1px 6px;border-radius:6px;font-size:13px}
 .err{padding:80px 24px;text-align:center}
+.live-src{font-size:12px;color:var(--muted);margin:-2px 0 6px;font-variant-numeric:tabular-nums}
+.hood{margin-top:40px} .bt-ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0} .bt-ctl input{flex:1;min-width:160px;accent-color:#D93F45} .bt-h{width:100%;font-size:15px} .red{color:var(--redInk)}
+.bt-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.bt{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:46px;padding:5px 7px;border-radius:8px;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:background .25s,color .25s}
+.bt span{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .bt em{font-style:normal;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt.hit{background:#D93F45;border-color:#D93F45;color:#fff} .bt.hit em{color:rgba(255,255,255,.85)}
+.fu-h{margin-top:30px} .fu{display:flex;flex-direction:column;gap:6px;max-width:720px;margin-top:8px}
+.fu-r{display:grid;grid-template-columns:240px 1fr 52px;gap:10px;align-items:center;font-size:13px} .fu-r i{display:block;height:10px;border-radius:0 4px 4px 0;background:#9A9EA5} .fu-r b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:860px){ .bt-grid{grid-template-columns:repeat(4,1fr)} .fu-r{grid-template-columns:150px 1fr 46px} }
 @media (max-width:860px){
  .top{padding:14px 16px} .top nav a{padding:6px 8px;font-size:13px} main{padding:0 16px 32px}
  .hero{grid-template-columns:1fr;min-height:0;gap:18px;padding-top:10px} .stage{height:420px}

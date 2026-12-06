@@ -1,6 +1,6 @@
 import '@fontsource-variable/inter';
 import './style.css';
-import { ZONE_NAME, getIndex, getNumbers, getWatch, getVehicle, monthLabel, monthOf, fmtDate, fmtN, title, campLabel, bodyFor, type Zone, type YearData, type Index } from './data';
+import { ZONE_NAME, getJSON, getIndex, getNumbers, getWatch, getVehicle, monthLabel, monthOf, fmtDate, fmtN, title, campLabel, bodyFor, type Zone, type YearData, type Index } from './data';
 import type { CarView as CarViewT, ZoneState } from './car3d';
 
 const app = document.getElementById('app')!;
@@ -206,7 +206,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
           </div></details>`;
       }).join('') : '<p class="muted">No complaints since 2019 for this year.</p>'}</div>
       <p class="muted fine">Bars: complaints per month since Jan 2019. Red bars and the red strip below: months Recall Radar had this part on its top-100 list (scoring began Jan 2022). Dark lines: recalls.</p>
-      <div class="live" id="live"><div class="live-h"><span class="dot"></span>New complaints filed with NHTSA since our data snapshot</div><div class="muted">Checking NHTSA…</div></div>
+      <div class="live" id="live"><div class="live-h"><span class="dot"></span>New complaints filed with NHTSA after the charts above</div><div class="muted">Checking NHTSA…</div></div>
     </div>
   </div>`;
   let cv: CarViewT | null = null; let alive = true;
@@ -216,7 +216,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
   el.querySelectorAll('details.zone').forEach((d) => d.addEventListener('toggle', () => { if ((d as HTMLDetailsElement).open) cv?.drop((d as HTMLElement).dataset.z!); }));
   fetch(`/api/live?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${year}`).then((r) => r.json()).then((L) => {
     const live = document.getElementById('live'); if (!live) return;
-    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)} (live)</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(title(x.components || ''))}</div>“${esc(calm(x.summary))}”</blockquote>`).join('') : '<div class="muted">None yet. This updates from NHTSA every hour.</div>');
+    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)}, after the charts above · live</div><div class="live-src">${L.cached ? `Checked api.nhtsa.gov ${Math.max(1, Math.round(L.age_s / 60))} min ago` : `Answered by api.nhtsa.gov in ${fmtN(L.ms)} ms`}</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(title(x.components || ''))}</div>“${esc(calm(x.summary))}”</blockquote>`).join('') : '<div class="muted">None yet. This updates from NHTSA every hour.</div>');
   }).catch(() => { const live = document.getElementById('live'); if (live) live.innerHTML = '<div class="muted">NHTSA\'s live feed did not answer. The snapshot above is unaffected.</div>'; });
   view.dispose = () => { alive = false; cv?.dispose(); };
 }
@@ -265,7 +265,17 @@ async function proof() {
       <div><h3>How it works</h3><p>A gradient-boosted model (LightGBM) trained on Jan 2016 – Nov 2021, scored on ${fmtN(N.n_test_rows)} test rows. Signals: recent and long-run complaint counts, crashes, fires and injuries, how concentrated the complaints are, the car's age and recall history, and complaints about the same part on sister years and the same brand. Features use only complaints filed up to each month; labels start the next day.</p>
       <p>Reproduce: <code>python3 analysis/export.py</code> in the <a href="https://github.com/ToukoUrsin/recall-radar" target="_blank" rel="noopener">repository</a>. It downloads NHTSA's public flat files and writes every number on this site to numbers.json.</p></div>
     </div>
+  </section>
+  <section class="hood">
+    <h2>Every list, every month</h2>
+    <p class="muted">These are the actual top-100 lists from the test. Red: NHTSA recalled that part on that car within 12 months of the list. White: it did not (yet). Drag through the months.</p>
+    <div class="bt-ctl"><button class="btn small" id="btPlay">Play</button><input type="range" id="btR" min="0" max="0" value="0"><div class="bt-h" id="btH"></div></div>
+    <div class="bt-grid" id="btG"></div>
+    <h3 class="fu-h">What the model leans on</h3>
+    <p class="muted fine">Share of the model's total gain from each signal. Brand, part and recall history carry the most; complaint signals add the lift shown above.</p>
+    <div class="fu" id="fu"></div>
   </section>`);
+  hood(N);
   const el = document.getElementById('mchart')!, n = mp.model.length, Wd = 640, Hd = 240, pad = { l: 34, r: 10, t: 10, b: 24 };
   const x = (i: number) => pad.l + (i / (n - 1)) * (Wd - pad.l - pad.r), y = (v: number) => pad.t + (1 - v / 40) * (Hd - pad.t - pad.b);
   el.innerHTML = `<svg viewBox="0 0 ${Wd} ${Hd}" class="lc" role="img" aria-label="Monthly precision of the top 100, Jan 2023 to Nov 2025">
@@ -281,6 +291,30 @@ async function proof() {
     tip.innerHTML = `<b>${monthLabel(48 + i, true)}</b>` + S.map(([k, l, c]) => `<div><i class="lg" style="background:${c}"></i>${l}: ${mp[k][i]}%</div>`).join('');
   });
   el.addEventListener('pointerleave', () => { tip.style.display = 'none'; xh.setAttribute('x1', '-10'); xh.setAttribute('x2', '-10'); });
+}
+
+async function hood(N: any) {
+  const fu = document.getElementById('fu')!;
+  const maxF = N.feature_use_pct[0][1];
+  fu.innerHTML = N.feature_use_pct.map(([l, v]: [string, number]) => `<div class="fu-r"><span>${esc(l)}</span><i style="width:${(v / maxF) * 100}%"></i><b>${v.toFixed(1)}%</b></div>`).join('');
+  const B = await getJSON<{ months: { issued: string; hits: number; top: [string, string, string, string, number, [string | null, string | null] | null, string | null][] }[] }>('/data/backtest.json');
+  const r = document.getElementById('btR') as HTMLInputElement, g = document.getElementById('btG')!, hd = document.getElementById('btH')!, pl = document.getElementById('btPlay')!;
+  if (!r) return;
+  r.max = String(B.months.length - 1);
+  const show = (i: number) => {
+    const m = B.months[i]; const prev = monthOf(m.issued) - 1;
+    hd.innerHTML = `<b>List of ${fmtDate(m.issued)}</b> <span class="muted">(complaints through ${monthLabel(prev, true)})</span> · <b class="red">${m.hits} of 100</b> recalled within a year`;
+    g.innerHTML = m.top.map(([mk, md, yr, z, , hit, sl]) => `<a class="bt ${hit ? 'hit' : ''}" href="${sl ? `#/car/${sl}/${yr}/${z}` : '#'}" title="${esc(`${yr} ${title(mk)} ${title(md)} · ${ZONE_NAME[z] || z}${hit ? ` · recalled${hit[1] ? ' ' + fmtDate(hit[1]) : ''}${hit[0] ? ' (' + campLabel(hit[0]) + ')' : ''}` : ''}`)}"><span>'${yr.slice(2)} ${esc(title(md))}</span><em>${ZONE_NAME[z] || z}</em></a>`).join('');
+  };
+  r.oninput = () => show(+r.value);
+  let timer = 0;
+  pl.onclick = () => {
+    if (timer) { clearInterval(timer); timer = 0; pl.textContent = 'Play'; return; }
+    pl.textContent = 'Pause'; if (+r.value >= B.months.length - 1) r.value = '0';
+    timer = window.setInterval(() => { const v = +r.value + 1; if (v >= B.months.length) { clearInterval(timer); timer = 0; pl.textContent = 'Play'; return; } r.value = String(v); show(v); }, 700);
+  };
+  view.dispose = () => clearInterval(timer);
+  show(0);
 }
 
 // ---------- router ----------

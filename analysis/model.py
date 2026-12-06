@@ -192,6 +192,6 @@ json.dump({'month_index': int(mcur), 'as_of': str(mstart(mcur).date()), 'watch':
 tops = {}
 for m in sorted(set(Mte)):
     sel = np.where(Mte == m)[0]; top = sel[np.argsort(-pte[sel])[:K]]
-    tops[str(mstart(m).date())] = [[cells[Ite[t]][0], cells[Ite[t]][1], round(float(pte[t]), 4)] for t in top]
+    tops[str(mstart(m).date())] = [[cells[Ite[t]][0], cells[Ite[t]][1], round(float(pte[t]), 4), int(yte[t])] for t in top]
 json.dump(tops, open('analysis/out_tops.json', 'w'))
 print(json.dumps(out, indent=1))

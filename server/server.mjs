@@ -38,8 +38,9 @@ async function live(q, res) {
   if (!make || !model || !year) return send(res, 400, JSON.stringify({ error: 'make, model, year required' }), { 'Content-Type': 'application/json' });
   const key = `${make}|${model}|${year}`;
   const hit = liveCache.get(key);
-  if (hit && Date.now() - hit.t < 3600e3) return send(res, 200, hit.body, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
+  if (hit && Date.now() - hit.t < 3600e3) return send(res, 200, JSON.stringify({ ...JSON.parse(hit.body), cached: true, age_s: Math.round((Date.now() - hit.t) / 1000) }), { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
   const url = `https://api.nhtsa.gov/complaints/complaintsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${year}`;
+  const t0 = Date.now();
   try {
     const r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw new Error('nhtsa ' + r.status);
@@ -49,7 +50,7 @@ async function live(q, res) {
       return { odino: x.odiNumber, d: new Date(Date.UTC(+yy, +mm - 1, +dd)), components: x.components, crash: !!x.crash, fire: !!x.fire, injuries: x.numberOfInjuries || 0, summary: String(x.summary || '').slice(0, 420) };
     }).filter((x) => x.d >= SINCE).sort((a, b) => b.d - a.d)
       .map(({ d, ...x }) => ({ ...x, date: d.toISOString().slice(0, 10) }));
-    const body = JSON.stringify({ since: SINCE.toISOString().slice(0, 10), count: items.length, items: items.slice(0, 10), source: 'api.nhtsa.gov' });
+    const body = JSON.stringify({ since: SINCE.toISOString().slice(0, 10), count: items.length, items: items.slice(0, 10), source: 'api.nhtsa.gov', ms: Date.now() - t0, cached: false });
     liveCache.set(key, { t: Date.now(), body });
     if (liveCache.size > 2000) liveCache.delete(liveCache.keys().next().value);
     send(res, 200, body, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
