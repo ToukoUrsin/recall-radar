@@ -365,7 +365,7 @@ async function lotPage() {
       $('lotHint').textContent = 'Drag to look around. Click a car to open it.';
     } else if (row >= 0) {
       $('lotK').textContent = 'List of'; $('lotM').textContent = mon(row);
-      $('lotS').innerHTML = `<b class="red">${hitsBy[row]} of 100</b> recalled within a year`;
+      $('lotS').innerHTML = `<b class="red">${hitsBy[row]} of 100</b> recalled within a year<div class="muted fine">Ranked from complaints through ${monthLabel(monthOf(B.months[row].issued) - 1, true)}</div>`;
       $('lotT').innerHTML = cars.filter((c) => c.m === row && c.hit).slice(0, 3).map((c) => `<span>${name(c)}</span>`).join('');
       $('lotHint').textContent = '';
     }

@@ -73,7 +73,7 @@ export class Lot {
     const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(30, 60, 25); this.scene.add(sun);
     const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-40, 20, -30); this.scene.add(fill);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.enableDamping = true; this.controls.maxPolarAngle = 1.35; this.controls.minDistance = 8; this.controls.maxDistance = 260; this.controls.enabled = false;
+    this.controls.enableDamping = true; this.controls.autoRotateSpeed = 0.45; this.controls.addEventListener('start', () => { this.controls.autoRotate = false; }); this.controls.maxPolarAngle = 1.35; this.controls.minDistance = 8; this.controls.maxDistance = 260; this.controls.enabled = false;
     new ResizeObserver(() => this.resize()).observe(el); this.resize();
     this.renderer.domElement.addEventListener('pointermove', (e) => this.hover(e));
     this.renderer.domElement.addEventListener('pointerleave', () => this.onPick?.(null, 0, 0));
@@ -127,7 +127,7 @@ export class Lot {
 
   // start pose without playing (used when a page asks to hold, e.g. ?hold)
   stage0() { this.t0 = -1; this.layout(0); const c = this.camAt(0); this.camera.position.copy(c.p); this.controls.target.copy(c.t); this.camera.lookAt(c.t); }
-  play() { this.t0 = performance.now(); this.playing = true; this.settled = false; this.controls.enabled = false; this.lastRow = -2; }
+  play() { this.controls.autoRotate = false; this.t0 = performance.now(); this.playing = true; this.settled = false; this.controls.enabled = false; this.lastRow = -2; }
   get playTime() { return Lot.ROW * this.months + Lot.FALL + 1.6; }
 
   // y offset and scale per car at play time t (seconds)
@@ -161,8 +161,8 @@ export class Lot {
     // a dolly that starts beside the first list's top-ranked cars and pulls up over all of them
     const D = this.sz * this.months, W = this.sx * 100;
     const k = smooth(Math.max(0, Math.min(1, t / (Lot.ROW * this.months + Lot.FALL + 0.6))));
-    const P = [new THREE.Vector3(-W * 0.44, 4.5, 9), new THREE.Vector3(-W * 0.2, 26, 26), new THREE.Vector3(0, D * 0.95, D * 0.42)];
-    const T = [new THREE.Vector3(-W * 0.36, 0.6, -this.sz * 1.5), new THREE.Vector3(-W * 0.06, 0, -D * 0.3), new THREE.Vector3(0, 0, -D * 0.5)];
+    const P = [new THREE.Vector3(-W * 0.44, 4.5, 9), new THREE.Vector3(-W * 0.22, 24, 30), new THREE.Vector3(W * 0.05, D * 0.5, D * 0.42)];
+    const T = [new THREE.Vector3(-W * 0.36, 0.6, -this.sz * 1.5), new THREE.Vector3(-W * 0.08, 0, -D * 0.3), new THREE.Vector3(0, 0, -D * 0.42)];
     const cp = new THREE.CatmullRomCurve3(P), ct = new THREE.CatmullRomCurve3(T);
     return { p: cp.getPoint(k), t: ct.getPoint(k) };
   }
@@ -175,7 +175,7 @@ export class Lot {
       const row = Math.min(this.months - 1, Math.floor((t - Lot.FALL) / Lot.ROW));
       const done = t >= this.playTime;
       if (row !== this.lastRow || done) { this.lastRow = row; this.hud({ row, done }); }
-      if (done) { this.playing = false; this.settled = true; this.controls.enabled = true; this.layout(-1); }
+      if (done) { this.playing = false; this.settled = true; this.controls.enabled = true; this.controls.autoRotate = true; this.layout(-1); }
     } else if (!this.settled && this.t0 === 0) {
       const c = this.camAt(1e9); this.camera.position.copy(c.p); this.controls.target.copy(c.t); this.camera.lookAt(c.t);
     }
