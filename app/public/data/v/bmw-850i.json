@@ -1,0 +1,1 @@
+{"make":"BMW","model":"850I","years":{"2019":{"zones":{"airbags":{"c":[[25,1],[28,1],[33,1]],"n":3},"driver_assist":{"c":[[25,1]],"n":1},"electrical":{"c":[[25,1],[33,1]],"n":2},"engine":{"c":[[28,1],[61,1]],"n":2},"fuel_battery":{"c":[[25,1]],"n":1},"powertrain":{"c":[[33,1],[74,1],[93,1]],"n":3}},"recalls":[],"total":12}}}

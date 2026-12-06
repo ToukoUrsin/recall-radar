@@ -1,0 +1,806 @@
+{
+ "month_index": 142,
+ "as_of": "2026-12-01",
+ "watch": [
+  {
+   "car": "TESLA|MODEL 3|2027",
+   "zone": "driver_assist",
+   "p": 0.8633623717849731,
+   "n3": 3,
+   "n12": 3,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2027",
+   "zone": "driver_assist",
+   "p": 0.8498767951963048,
+   "n3": 3,
+   "n12": 3,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2026",
+   "zone": "driver_assist",
+   "p": 0.8388634780250391,
+   "n3": 3,
+   "n12": 12,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2024",
+   "zone": "driver_assist",
+   "p": 0.8320266381017923,
+   "n3": 4,
+   "n12": 21,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2025",
+   "zone": "driver_assist",
+   "p": 0.8165000146979182,
+   "n3": 10,
+   "n12": 32,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|CYBERTRUCK|2026",
+   "zone": "driver_assist",
+   "p": 0.8048165735280477,
+   "n3": 5,
+   "n12": 6,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "driver_assist",
+   "p": 0.7710178238447939,
+   "n3": 67,
+   "n12": 158,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2025",
+   "zone": "driver_assist",
+   "p": 0.76704337980267,
+   "n3": 4,
+   "n12": 15,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|CYBERTRUCK|2025",
+   "zone": "driver_assist",
+   "p": 0.729669063869597,
+   "n3": 2,
+   "n12": 7,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2023",
+   "zone": "driver_assist",
+   "p": 0.7236177791155859,
+   "n3": 14,
+   "n12": 29,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL X|2023",
+   "zone": "driver_assist",
+   "p": 0.7198261203487465,
+   "n3": 4,
+   "n12": 10,
+   "months_since_recall": 41
+  },
+  {
+   "car": "HONDA|HR-V|2019",
+   "zone": "airbags",
+   "p": 0.6936311993634102,
+   "n3": 3,
+   "n12": 6,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL Y|2023",
+   "zone": "driver_assist",
+   "p": 0.6901531318849208,
+   "n3": 22,
+   "n12": 70,
+   "months_since_recall": 41
+  },
+  {
+   "car": "TESLA|MODEL Y|2024",
+   "zone": "driver_assist",
+   "p": 0.6416956490136174,
+   "n3": 10,
+   "n12": 46,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "engine",
+   "p": 0.6242965760768479,
+   "n3": 9,
+   "n12": 14,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|ACCORD|2019",
+   "zone": "airbags",
+   "p": 0.6192514339735204,
+   "n3": 3,
+   "n12": 10,
+   "months_since_recall": 6
+  },
+  {
+   "car": "HONDA|ACCORD|2018",
+   "zone": "airbags",
+   "p": 0.6154620151167696,
+   "n3": 4,
+   "n12": 17,
+   "months_since_recall": 6
+  },
+  {
+   "car": "HONDA|CIVIC|2019",
+   "zone": "airbags",
+   "p": 0.6104004045142757,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL Y|2023",
+   "zone": "visibility",
+   "p": 0.6025788222401672,
+   "n3": 5,
+   "n12": 8,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL S|2022",
+   "zone": "driver_assist",
+   "p": 0.5596637713137195,
+   "n3": 2,
+   "n12": 4,
+   "months_since_recall": 56
+  },
+  {
+   "car": "HONDA|CR-V|2018",
+   "zone": "airbags",
+   "p": 0.5408903366095341,
+   "n3": 3,
+   "n12": 7,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL 3|2026",
+   "zone": "electrical",
+   "p": 0.5399016632695458,
+   "n3": 2,
+   "n12": 3,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2021",
+   "zone": "visibility",
+   "p": 0.5389075277811947,
+   "n3": 4,
+   "n12": 8,
+   "months_since_recall": 51
+  },
+  {
+   "car": "HONDA|CIVIC|2021",
+   "zone": "airbags",
+   "p": 0.5171786033270868,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 6
+  },
+  {
+   "car": "RAM|1500|2025",
+   "zone": "engine",
+   "p": 0.5162037642717805,
+   "n3": 17,
+   "n12": 54,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|3500|2026",
+   "zone": "driver_assist",
+   "p": 0.5088985151613188,
+   "n3": 2,
+   "n12": 10,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2026",
+   "zone": "visibility",
+   "p": 0.5034380617830622,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2022",
+   "zone": "driver_assist",
+   "p": 0.5009741804323393,
+   "n3": 10,
+   "n12": 41,
+   "months_since_recall": 33
+  },
+  {
+   "car": "HONDA|HR-V|2020",
+   "zone": "airbags",
+   "p": 0.49895423842543996,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 6
+  },
+  {
+   "car": "HONDA|ODYSSEY|2018",
+   "zone": "airbags",
+   "p": 0.495980665969467,
+   "n3": 3,
+   "n12": 11,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|ROBOTAXI (CYBERCAB)|2026",
+   "zone": "electrical",
+   "p": 0.4841808309713066,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|CIVIC|2017",
+   "zone": "airbags",
+   "p": 0.4762028709192016,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "steering",
+   "p": 0.46096443697181044,
+   "n3": 16,
+   "n12": 44,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "brakes",
+   "p": 0.45480113509053743,
+   "n3": 8,
+   "n12": 24,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2021",
+   "zone": "driver_assist",
+   "p": 0.45449554406856935,
+   "n3": 19,
+   "n12": 46,
+   "months_since_recall": 33
+  },
+  {
+   "car": "RAM|1500|2020",
+   "zone": "body",
+   "p": 0.4490336459640331,
+   "n3": 4,
+   "n12": 11,
+   "months_since_recall": 48
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "camera",
+   "p": 0.4460785450359013,
+   "n3": 17,
+   "n12": 31,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|3500|2026",
+   "zone": "powertrain",
+   "p": 0.4395339675409066,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "electrical",
+   "p": 0.4367018157557913,
+   "n3": 18,
+   "n12": 51,
+   "months_since_recall": 7
+  },
+  {
+   "car": "TESLA|MODEL S|2023",
+   "zone": "driver_assist",
+   "p": 0.43438286887434474,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 41
+  },
+  {
+   "car": "HONDA|CR-V|2021",
+   "zone": "airbags",
+   "p": 0.4337286075909917,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL 3|2022",
+   "zone": "visibility",
+   "p": 0.43349235377202316,
+   "n3": 2,
+   "n12": 8,
+   "months_since_recall": 51
+  },
+  {
+   "car": "MERCEDES-BENZ|GLC 300|2026",
+   "zone": "electrical",
+   "p": 0.4223347327017799,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 7
+  },
+  {
+   "car": "TESLA|CYBERTRUCK|2024",
+   "zone": "driver_assist",
+   "p": 0.42077910757916065,
+   "n3": 2,
+   "n12": 17,
+   "months_since_recall": 31
+  },
+  {
+   "car": "TESLA|MODEL 3|2026",
+   "zone": "steering",
+   "p": 0.4151497528884707,
+   "n3": 3,
+   "n12": 7,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2021",
+   "zone": "visibility",
+   "p": 0.40943559073887664,
+   "n3": 5,
+   "n12": 8,
+   "months_since_recall": 51
+  },
+  {
+   "car": "RAM|2500|2019",
+   "zone": "airbags",
+   "p": 0.40778161656529505,
+   "n3": 3,
+   "n12": 4,
+   "months_since_recall": 12
+  },
+  {
+   "car": "HONDA|PILOT|2021",
+   "zone": "airbags",
+   "p": 0.4076183314387862,
+   "n3": 3,
+   "n12": 5,
+   "months_since_recall": 6
+  },
+  {
+   "car": "ZEEKR|RT (OJAI)|2026",
+   "zone": "electrical",
+   "p": 0.40541904275102897,
+   "n3": 3,
+   "n12": 3,
+   "months_since_recall": 999
+  },
+  {
+   "car": "JEEP|WRANGLER|2024",
+   "zone": "fuel_battery",
+   "p": 0.40389639458577664,
+   "n3": 49,
+   "n12": 118,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RIVIAN|R1S|2026",
+   "zone": "electrical",
+   "p": 0.3986620070827341,
+   "n3": 3,
+   "n12": 5,
+   "months_since_recall": 0
+  },
+  {
+   "car": "LINCOLN|NAVIGATOR|2026",
+   "zone": "belts_seats",
+   "p": 0.39528158165662547,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 1
+  },
+  {
+   "car": "TESLA|CYBERTRUCK|2024",
+   "zone": "steering",
+   "p": 0.3912533927658792,
+   "n3": 2,
+   "n12": 6,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2025",
+   "zone": "steering",
+   "p": 0.39066000157530956,
+   "n3": 2,
+   "n12": 10,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL 3|2024",
+   "zone": "electrical",
+   "p": 0.3890709160652312,
+   "n3": 4,
+   "n12": 10,
+   "months_since_recall": 23
+  },
+  {
+   "car": "RAM|3500|2026",
+   "zone": "electrical",
+   "p": 0.38766195137087894,
+   "n3": 3,
+   "n12": 20,
+   "months_since_recall": 7
+  },
+  {
+   "car": "FORD|EXPLORER|2026",
+   "zone": "belts_seats",
+   "p": 0.38354184416819936,
+   "n3": 5,
+   "n12": 10,
+   "months_since_recall": 4
+  },
+  {
+   "car": "TESLA|CYBERTRUCK|2026",
+   "zone": "electrical",
+   "p": 0.3806095198443453,
+   "n3": 2,
+   "n12": 4,
+   "months_since_recall": 13
+  },
+  {
+   "car": "TOYOTA|CAMRY HYBRID|2026",
+   "zone": "belts_seats",
+   "p": 0.38055218504118865,
+   "n3": 5,
+   "n12": 22,
+   "months_since_recall": 3
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "brakes",
+   "p": 0.3729040992220634,
+   "n3": 2,
+   "n12": 10,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|ODYSSEY|2019",
+   "zone": "airbags",
+   "p": 0.3700486949308849,
+   "n3": 2,
+   "n12": 15,
+   "months_since_recall": 6
+  },
+  {
+   "car": "TESLA|MODEL 3|2022",
+   "zone": "driver_assist",
+   "p": 0.35718210676511647,
+   "n3": 6,
+   "n12": 19,
+   "months_since_recall": 33
+  },
+  {
+   "car": "TESLA|MODEL 3|2025",
+   "zone": "electrical",
+   "p": 0.3552697053690648,
+   "n3": 6,
+   "n12": 12,
+   "months_since_recall": 13
+  },
+  {
+   "car": "RAM|1500|2022",
+   "zone": "body",
+   "p": 0.3531132244136903,
+   "n3": 8,
+   "n12": 12,
+   "months_since_recall": 48
+  },
+  {
+   "car": "RAM|1500|2020",
+   "zone": "engine",
+   "p": 0.3530606888959368,
+   "n3": 4,
+   "n12": 23,
+   "months_since_recall": 50
+  },
+  {
+   "car": "RAM|1500|2022",
+   "zone": "engine",
+   "p": 0.3528986003842749,
+   "n3": 12,
+   "n12": 59,
+   "months_since_recall": 50
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "visibility",
+   "p": 0.3515715963499743,
+   "n3": 3,
+   "n12": 11,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "visibility",
+   "p": 0.3510334207434845,
+   "n3": 7,
+   "n12": 12,
+   "months_since_recall": 18
+  },
+  {
+   "car": "KIA|TELLURIDE|2027",
+   "zone": "belts_seats",
+   "p": 0.34976910251126825,
+   "n3": 4,
+   "n12": 12,
+   "months_since_recall": 6
+  },
+  {
+   "car": "RAM|2500|2026",
+   "zone": "electrical",
+   "p": 0.3491211368118402,
+   "n3": 4,
+   "n12": 13,
+   "months_since_recall": 7
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "driver_assist",
+   "p": 0.34390412258835634,
+   "n3": 6,
+   "n12": 13,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TOYOTA|LAND CRUISER HYBRID|2026",
+   "zone": "fuel_battery",
+   "p": 0.34232995171193575,
+   "n3": 4,
+   "n12": 4,
+   "months_since_recall": 1
+  },
+  {
+   "car": "MERCEDES-BENZ|GLE 350 4MATIC|2025",
+   "zone": "belts_seats",
+   "p": 0.34158164289253923,
+   "n3": 3,
+   "n12": 3,
+   "months_since_recall": 11
+  },
+  {
+   "car": "PORSCHE|911|2026",
+   "zone": "powertrain",
+   "p": 0.34101935582807685,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|HR-V|2027",
+   "zone": "electrical",
+   "p": 0.3402336264226886,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|PILOT|2024",
+   "zone": "belts_seats",
+   "p": 0.33963725311445697,
+   "n3": 6,
+   "n12": 24,
+   "months_since_recall": 10
+  },
+  {
+   "car": "LUCID|AIR|2026",
+   "zone": "electrical",
+   "p": 0.335255096386823,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 3
+  },
+  {
+   "car": "KIA|CARNIVAL HYBRID|2026",
+   "zone": "electrical",
+   "p": 0.32815788260582435,
+   "n3": 4,
+   "n12": 13,
+   "months_since_recall": 10
+  },
+  {
+   "car": "HONDA|CR-V|2027",
+   "zone": "electrical",
+   "p": 0.32656404497004904,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TOYOTA|SIENNA HYBRID|2026",
+   "zone": "belts_seats",
+   "p": 0.3260809552000602,
+   "n3": 2,
+   "n12": 5,
+   "months_since_recall": 1
+  },
+  {
+   "car": "CHEVROLET|BOLT EV|2027",
+   "zone": "powertrain",
+   "p": 0.3228066683283145,
+   "n3": 2,
+   "n12": 3,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|1500|2026",
+   "zone": "powertrain",
+   "p": 0.321161879279313,
+   "n3": 5,
+   "n12": 11,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|CR-V|2027",
+   "zone": "powertrain",
+   "p": 0.32104829059539486,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2025",
+   "zone": "steering",
+   "p": 0.31276432109042535,
+   "n3": 4,
+   "n12": 10,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HYUNDAI|PALISADE HYBRID|2027",
+   "zone": "electrical",
+   "p": 0.3124588544305189,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "HONDA|CR-V HYBRID|2026",
+   "zone": "fuel_battery",
+   "p": 0.3096546168940804,
+   "n3": 2,
+   "n12": 2,
+   "months_since_recall": 999
+  },
+  {
+   "car": "FORD|BRONCO|2026",
+   "zone": "body",
+   "p": 0.3089133884322192,
+   "n3": 2,
+   "n12": 3,
+   "months_since_recall": 5
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "electrical",
+   "p": 0.30828364508832906,
+   "n3": 22,
+   "n12": 59,
+   "months_since_recall": 13
+  },
+  {
+   "car": "VOLKSWAGEN|TIGUAN|2024",
+   "zone": "engine",
+   "p": 0.3073645996524317,
+   "n3": 4,
+   "n12": 16,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|2500|2026",
+   "zone": "brakes",
+   "p": 0.3053229493727162,
+   "n3": 2,
+   "n12": 14,
+   "months_since_recall": 1
+  },
+  {
+   "car": "HONDA|ODYSSEY|2020",
+   "zone": "airbags",
+   "p": 0.3037854762736643,
+   "n3": 2,
+   "n12": 11,
+   "months_since_recall": 6
+  },
+  {
+   "car": "CHEVROLET|BOLT EV|2027",
+   "zone": "brakes",
+   "p": 0.3027660239176613,
+   "n3": 3,
+   "n12": 4,
+   "months_since_recall": 999
+  },
+  {
+   "car": "TESLA|MODEL Y|2026",
+   "zone": "powertrain",
+   "p": 0.2994128217736607,
+   "n3": 2,
+   "n12": 6,
+   "months_since_recall": 999
+  },
+  {
+   "car": "RAM|1500|2021",
+   "zone": "engine",
+   "p": 0.29600088978841294,
+   "n3": 6,
+   "n12": 31,
+   "months_since_recall": 50
+  },
+  {
+   "car": "RAM|1500|2019",
+   "zone": "body",
+   "p": 0.2937609843555615,
+   "n3": 3,
+   "n12": 7,
+   "months_since_recall": 48
+  },
+  {
+   "car": "FORD|BRONCO|2023",
+   "zone": "body",
+   "p": 0.28871844984322664,
+   "n3": 6,
+   "n12": 11,
+   "months_since_recall": 5
+  },
+  {
+   "car": "RAM|1500|2025",
+   "zone": "belts_seats",
+   "p": 0.28683132035338677,
+   "n3": 3,
+   "n12": 6,
+   "months_since_recall": 4
+  },
+  {
+   "car": "BMW|X5|2026",
+   "zone": "electrical",
+   "p": 0.2865112290492509,
+   "n3": 3,
+   "n12": 12,
+   "months_since_recall": 999
+  },
+  {
+   "car": "FORD|F-150|2023",
+   "zone": "brakes",
+   "p": 0.28621558283381027,
+   "n3": 7,
+   "n12": 22,
+   "months_since_recall": 40
+  },
+  {
+   "car": "TESLA|MODEL Y|2024",
+   "zone": "lights",
+   "p": 0.2852039983313737,
+   "n3": 2,
+   "n12": 3,
+   "months_since_recall": 999
+  }
+ ]
+}

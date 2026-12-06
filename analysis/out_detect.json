@@ -1,0 +1,161 @@
+{
+ "budgets": [
+  {
+   "budget_per_month": 25,
+   "radar_threshold": 7.5,
+   "count_threshold": 12,
+   "tune_alerts_per_month": {
+    "radar": 24.1,
+    "count": 25.2
+   },
+   "test_alerts": {
+    "radar": 1258,
+    "count": 1670
+   },
+   "test_campaigns": 2735,
+   "hits": {
+    "radar": 91,
+    "count": 112
+   },
+   "hit_diff_ci95": [
+    -0.01316270566727605,
+    -0.002559414990859231
+   ],
+   "precision": {
+    "radar": 0.12832929782082325,
+    "count": 0.12522907758094073
+   },
+   "precision_n": {
+    "radar": 1239,
+    "count": 1637
+   },
+   "precision_diff_ci95": [
+    -0.020983740607017992,
+    0.027642644397145713
+   ],
+   "median_lead_days": {
+    "radar": 301.0,
+    "count": 321.0
+   }
+  },
+  {
+   "budget_per_month": 50,
+   "radar_threshold": 4.5,
+   "count_threshold": 8,
+   "tune_alerts_per_month": {
+    "radar": 51.0,
+    "count": 53.9
+   },
+   "test_alerts": {
+    "radar": 2510,
+    "count": 3165
+   },
+   "test_campaigns": 2735,
+   "hits": {
+    "radar": 152,
+    "count": 178
+   },
+   "hit_diff_ci95": [
+    -0.016462522851919563,
+    -0.0021937842778793418
+   ],
+   "precision": {
+    "radar": 0.10814094775212636,
+    "count": 0.11440541411537222
+   },
+   "precision_n": {
+    "radar": 2469,
+    "count": 3103
+   },
+   "precision_diff_ci95": [
+    -0.02228311696685695,
+    0.011112121600139477
+   ],
+   "median_lead_days": {
+    "radar": 342.5,
+    "count": 346.0
+   }
+  },
+  {
+   "budget_per_month": 100,
+   "radar_threshold": 2.5,
+   "count_threshold": 5,
+   "tune_alerts_per_month": {
+    "radar": 91.8,
+    "count": 114.6
+   },
+   "test_alerts": {
+    "radar": 4615,
+    "count": 6461
+   },
+   "test_campaigns": 2735,
+   "hits": {
+    "radar": 224,
+    "count": 274
+   },
+   "hit_diff_ci95": [
+    -0.02486288848263253,
+    -0.011700182815356494
+   ],
+   "precision": {
+    "radar": 0.09203266387111013,
+    "count": 0.09133932796971131
+   },
+   "precision_n": {
+    "radar": 4531,
+    "count": 6339
+   },
+   "precision_diff_ci95": [
+    -0.010694493027977252,
+    0.0119181147808985
+   ],
+   "median_lead_days": {
+    "radar": 350.5,
+    "count": 383.0
+   }
+  },
+  {
+   "budget_per_month": 200,
+   "radar_threshold": 2.0,
+   "count_threshold": 4,
+   "tune_alerts_per_month": {
+    "radar": 143.9,
+    "count": 166.6
+   },
+   "test_alerts": {
+    "radar": 7130,
+    "count": 9192
+   },
+   "test_campaigns": 2735,
+   "hits": {
+    "radar": 298,
+    "count": 331
+   },
+   "hit_diff_ci95": [
+    -0.020118829981718482,
+    -0.003656307129798905
+   ],
+   "precision": {
+    "radar": 0.079879965704487,
+    "count": 0.082
+   },
+   "precision_n": {
+    "radar": 6998,
+    "count": 9000
+   },
+   "precision_diff_ci95": [
+    -0.010803981296243369,
+    0.006739440633831885
+   ],
+   "median_lead_days": {
+    "radar": 352.5,
+    "count": 401.0
+   }
+  }
+ ],
+ "test_campaigns_total": 2735,
+ "test_campaigns_with_3plus_prior_complaints": 610,
+ "last_month": "2026-12-01",
+ "n_complaints_used": 981437,
+ "n_cells": 93460
+}
