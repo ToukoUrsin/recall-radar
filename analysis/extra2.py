@@ -76,5 +76,17 @@ if on:
     fi = first_inv.get((f"{fl['make']}|{fl['model']}|{fl['year']}", fl['zone']))
     fl['first_investigation_opened'] = None if fi is None else str(fi.date())
     fl['investigations'] = inv_acts.get((f"{fl['make']}|{fl['model']}|{fl['year']}", fl['zone']), [])
+fl['part'] = 'Body, doors & latches'; fl['part_short'] = 'Body'; fl['recall_part'] = 'A-pillar and roof trim'   # the model scores the zone; the recall named the trim
+# ---- this month's watch list: which entries NHTSA has already opened an investigation on (same make, model, year, part area)
+_t = pd.Timestamp(mstart(mcur)); _open = inv['CDATE'].fillna('').astype(str).str.strip().isin(['', 'nan'])
+_ia = {}
+for _k, _z, _a, _d, _o in zip(inv['key'], inv['z'], inv['NHTSA'], inv['od'], _open):
+    if _d < _t: _ia.setdefault((_k, _z), []).append((_a, str(_d.date()), bool(_o)))
+for w in watch:
+    acts = sorted(_ia.get((f"{w['make']}|{w['model']}|{w['year']}", w['zone']), []), key=lambda x: x[1], reverse=True)
+    w['inv'] = [list(x) for x in acts[:3]]
+json.dump({'as_of': mlabel(mcur), 'watch': watch}, open(f'{OUT}/watch.json', 'w'), indent=0)
+nums['watch_not_investigated'] = sum(1 for w in watch if not w['inv'])
+print('watch entries with no prior NHTSA investigation:', nums['watch_not_investigated'], 'of', len(watch))
 json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
 json.dump(nums, open('numbers.json', 'w'), indent=1)

@@ -99,6 +99,7 @@ http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(u.pathname); } catch { return send(res, 400, 'bad path'); }
   if (p === '/video') p = '/video.html';
+  if (p === '/numbers.json') p = '/data/numbers.json';
   const file = path.join(ROOT, path.normalize(p));
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'no');
   if (fs.existsSync(file) && fs.statSync(file).isFile()) return serveFile(req, res, file);

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T21:00Z",
+ "generated_at": "2026-12-06T22:21Z",
  "data_as_of": "2026-11",
  "complaints_used": 981437,
  "cars_zones_tracked": 93460,
@@ -211,8 +211,8 @@
   "zone": "body",
   "slug": "ford-explorer",
   "campno": "24V031000",
-  "part": "Body trim (pillars and roof)",
-  "part_short": "Body trim",
+  "part": "Body, doors & latches",
+  "part_short": "Body",
   "units": "SUVs",
   "body": "suv",
   "recall_date": "2024-01-19",
@@ -481,7 +481,8 @@
     "PE23001",
     "2023-01-27"
    ]
-  ]
+  ],
+  "recall_part": "A-pillar and roof trim"
  },
  "feature_use_pct": [
   [
@@ -651,5 +652,36 @@
    "no_complaints": 431
   }
  },
- "clean_hits": 56
+ "clean_hits": 56,
+ "watch_not_investigated": 79,
+ "strict_component": {
+  "precision_pct": {
+   "model": 9.0,
+   "count": 10.7,
+   "surprise": 10.1,
+   "no_complaints": 4.3
+  },
+  "ci95_vs_count_pts": [
+   -3.4,
+   0.1
+  ],
+  "ci95_vs_nocomplaints_pts": [
+   3.2,
+   6.1
+  ],
+  "share_of_hits_kept_pct": {
+   "model": 40.5,
+   "count": 70.2,
+   "surprise": 71.1,
+   "no_complaints": 27.1
+  }
+ },
+ "drift_2025": {
+  "months": 11,
+  "model_min_pct": 11.0,
+  "model_max_pct": 30.0,
+  "count_ge_model": 5,
+  "model_mean_pct": 20.3,
+  "count_mean_pct": 18.6
+ }
 }

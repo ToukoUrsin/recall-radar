@@ -134,6 +134,7 @@ exec(open('analysis/flagship.py').read())
 exec(open('analysis/backtest_month.py').read())
 exec(open('analysis/extra.py').read())   # never-recalled precision, count-missed cases, reasons per flag
 exec(open('analysis/extra2.py').read())   # flags made before NHTSA opened an investigation; clean held-out cases
+exec(open('analysis/extra3.py').read())   # stricter hit test (recall component must match a complained-about component); 2025 drift
 exec(open('analysis/vehicle_facts.py').read())   # per-car complaint totals and full recall history
 print(json.dumps({k: v for k, v in nums.items() if k != 'monthly_precision_at_100_pct'}, indent=1))
 print('showcase top:', json.dumps(cand[:12], indent=1)[:5000])

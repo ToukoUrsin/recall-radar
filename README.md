@@ -16,6 +16,7 @@ In a backtest on 35 months the model never trained on (Jan 2023 – Nov 2025), *
 - Of 1079 vehicle recalls in the test window, 134 had their car and part on a top-100 list before the recall date (median 320 days ahead).
 - New problems only: re-ranked among car-parts NHTSA had never recalled before, the monthly top 100 got a first recall within a year **14.8%** of the time, vs 11.5% for complaint count (+0.5 to +5.8 points) and 10.6% for the model without complaints (base rate 4.6%). `analysis/extra.py`.
 - Before NHTSA looks: NHTSA screens complaints itself and opens investigations. Dropping every car-part NHTSA had already opened an investigation on (same make, model, year and part area, from its investigations file) before the list date and re-ranking the rest, the monthly top 100 got a recall within a year **17.0%** of the time, vs 9.0% for complaint count (+6.1 to +9.7 points) and 14.7% without complaints. Across the 35 lists, 464 model hits had no NHTSA investigation opened on that part before the list, vs 153 for complaint count. `analysis/extra2.py`.
+- Stricter hit test: "that part" above means the same part area (one of 15, from NHTSA's component codes). Counting a hit only when the recall's component, to the second level of NHTSA's code, matches a component owners had already complained about on that car before the list, the model scores **9%** vs 10.7% for complaint count (-3.4 to +0.1 points: no better) and 4.3% without complaints (+3.2 to +6.1). 41% of the model's hits pass. So most of the model's lead is in calling the right part area of the right car before owners name the exact component. `analysis/extra3.py`.
 
 Example (held-out): the 2018 Ford Explorer's body trim (A-pillar and roof trim detaching at speed) was #39 on the Mar 2023 list, when ranking by complaint count put it #218. It was on 11 of the 12 held-out lists before NHTSA recall 24V031000 on 2024-01-19 (1,889,110 vehicles). To be clear about what this example is not: NHTSA had already opened a recall query (AQ22-003, 16 Dec 2022) and a preliminary evaluation (PE23-001, 27 Jan 2023) on this part before that first list, and Ford had recalled body trim on this car once before (21V-316, May 2021). It is a follow-up recall the model ranked early, not a problem nobody had seen. `numbers.json` → `flagship.ranks` has its rank on every test list.
 
@@ -56,7 +57,9 @@ Everything is real public NHTSA data. Nothing is simulated. The 3D vehicles are 
 
 ## Limits
 
-- At the very top (25 per month) the model is no better than complaint count (20.5% vs 21.4%, interval -4.9 to +3.1 points).
+- At the very top (25 per month) the model is no better than complaint count (20.5% vs 21.4%, interval -4.9 to +3.1 points), and the same model without complaints does better there (23.9%).
+- On the stricter component-matched test (above) it is no better than complaint count.
+- It got weaker in 2025: monthly hit rates 11% to 30% (mean 20.3% vs 18.6% for complaint count), and complaint count matched or beat it in 5 of 11 lists. Trained on 2016–2021 and not retrained.
 - About four in five flags do not become a recall within a year, and most recalls give no warning in complaints at all.
 - Complaints are unverified, and component coding is NHTSA's. A flag is not a finding of a defect and not safety advice. Check your VIN at nhtsa.gov/recalls.
 - Brand, part, recall history and car age carry most of the model's weight: on average 14% of what pushes a pair onto a list comes from complaint signals. Complaints add the lift: 22.2% with them vs 16.0% for the same model without (+4.4 to +7.9 points).

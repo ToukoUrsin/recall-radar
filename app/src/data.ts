@@ -5,7 +5,7 @@ export type Recall = [string, string, string, string, string, number, string];
 export type YearData = { zones: Record<string, Zone>; recalls: Recall[]; total: number };
 export type Vehicle = { make: string; model: string; years: Record<string, YearData> };
 export type Index = { m0: string; mcur: number; as_of: string; makes: [string, [string, string, string[], number][]][] };
-export type WatchRow = { rank: number; make: string; model: string; year: string; zone: string; p: number; n3: number; n12: number; slug: string; last_recall: string | null; why?: [string, string, number][]; complaint_share?: number };
+export type WatchRow = { rank: number; make: string; model: string; year: string; zone: string; p: number; n3: number; n12: number; slug: string; last_recall: string | null; why?: [string, string, number][]; complaint_share?: number; inv?: [string, string, boolean][] };
 
 const cache = new Map<string, Promise<any>>();
 export function getJSON<T>(url: string): Promise<T> {
