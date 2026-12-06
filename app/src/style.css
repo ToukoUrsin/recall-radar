@@ -49,6 +49,7 @@ h2{font-size:24px;letter-spacing:-.025em;margin:0 0 6px;font-weight:640} h3{font
 .page-head{padding:20px 0 10px}
 .picker{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px} .picker label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:550;flex:1;min-width:140px;max-width:280px}
 select{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);appearance:auto}
+.notlisted{margin:0}
 .popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px} .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;font-size:14px} .pill:hover{border-color:var(--ink)}
 .car-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:14px;align-items:start} .car-left{position:sticky;top:16px}
 .car-name{font-size:30px;letter-spacing:-.03em;margin:0} .car-sum{color:var(--muted);font-size:14px;margin:4px 0 12px}

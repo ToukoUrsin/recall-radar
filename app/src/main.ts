@@ -146,6 +146,7 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
       <label><span>Model</span><select id="pModel" ${cur ? '' : 'disabled'}><option value="">Choose…</option>${mdl.map(([md, sl]) => `<option value="${sl}" ${sl === cur?.sl ? 'selected' : ''}>${esc(title(md))}</option>`).join('')}</select></label>
       <label><span>Year</span><select id="pYear" ${cur ? '' : 'disabled'}>${(cur?.ys || []).map((y) => `<option ${y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     </div>
+    <p class="muted fine notlisted">Not listed? We include model years 2012 and newer with at least 5 complaints filed since 2015.</p>
     ${cur ? '' : `<div class="popular"><span class="muted">Most complained about:</span>${popular.map((p) => `<a class="pill" href="#/car/${p.sl}">${esc(title(p.mk))} ${esc(title(p.md))}</a>`).join('')}</div>`}
   </section>
   <section id="carBody"></section>`);
@@ -186,6 +187,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
       <div class="status ${now.length ? 'hot' : ''}">${now.length ? `<b>On the watch list now:</b> ${now.map(([k]) => ZONE_NAME[k] || k).join(', ')}` : ever.length ? `Not on this month's watch list. Flagged before: ${ever.map(([k]) => ZONE_NAME[k] || k).join(', ')}.` : 'Never on the watch list since scoring began in 2022.'}</div>
       <div class="car3d small" id="car3d"></div>
       <div class="legend"><span><i class="lg red"></i>On the watch list</span><span><i class="lg amber"></i>Many complaints</span><span><i class="lg grey"></i>Few complaints</span></div>
+      <div class="live" id="live"><div class="live-h"><span class="dot"></span>New complaints filed with NHTSA after the charts on this page</div><div class="muted">Checking NHTSA…</div></div>
     </div>
     <div class="car-right">
       <div class="zones">${zs.length ? zs.map(([k, z]) => {
@@ -206,7 +208,6 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
           </div></details>`;
       }).join('') : '<p class="muted">No complaints since 2019 for this year.</p>'}</div>
       <p class="muted fine">Bars: complaints per month since Jan 2019. Red bars and the red strip below: months Recall Radar had this part on its top-100 list (scoring began Jan 2022). Dark lines: recalls.</p>
-      <div class="live" id="live"><div class="live-h"><span class="dot"></span>New complaints filed with NHTSA after the charts above</div><div class="muted">Checking NHTSA…</div></div>
     </div>
   </div>`;
   let cv: CarViewT | null = null; let alive = true;
@@ -216,7 +217,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
   el.querySelectorAll('details.zone').forEach((d) => d.addEventListener('toggle', () => { if ((d as HTMLDetailsElement).open) cv?.drop((d as HTMLElement).dataset.z!); }));
   fetch(`/api/live?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${year}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((L) => {
     const live = document.getElementById('live'); if (!live) return;
-    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)}, after the charts above · live</div><div class="live-src">${L.cached ? `Checked api.nhtsa.gov ${Math.max(1, Math.round(L.age_s / 60))} min ago` : `Answered by api.nhtsa.gov in ${fmtN(L.ms)} ms`}</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(title(x.components || ''))}</div>“${esc(calm(x.summary))}”</blockquote>`).join('') : L.api_total === 0 ? `<div class="muted">NHTSA's live API lists no complaints at all for this car right now, although its files hold ${fmtN(yd.total)}. It does this for some models, so we can't check for new ones today.</div>` : '<div class="muted">None yet. Checked against NHTSA at most an hour ago.</div>');
+    live.innerHTML = `<div class="live-h"><span class="dot"></span>Filed with NHTSA since ${fmtDate(L.since)}, after the charts on this page · live</div><div class="live-src">${L.cached ? `Checked api.nhtsa.gov ${Math.max(1, Math.round(L.age_s / 60))} min ago` : `Answered by api.nhtsa.gov in ${fmtN(L.ms)} ms`}</div>` + (L.count ? `<div class="muted">${L.count} new complaint${L.count === 1 ? '' : 's'} for this car.</div>` + L.items.slice(0, 4).map((x: any) => `<blockquote><div class="q-meta">${esc(x.date)} · ${esc(String(x.components || '').split(',').map((c: string) => title(c.trim())).join(', '))}</div>“${esc(calm(x.summary))}”</blockquote>`).join('') : L.api_total === 0 ? `<div class="muted">NHTSA's live API lists no complaints at all for this car right now, although its files hold ${fmtN(yd.total)}. It does this for some models, so we can't check for new ones today.</div>` : '<div class="muted">None yet. Checked against NHTSA at most an hour ago.</div>');
   }).catch(() => { const live = document.getElementById('live'); if (live) live.innerHTML = '<div class="live-h"><span class="dot off"></span>Live check</div><div class="muted">NHTSA\'s live API returned an error for this car (it does this for some models). Everything above comes from NHTSA\'s files and is unaffected.</div>'; });
   view.dispose = () => { alive = false; cv?.dispose(); };
 }
