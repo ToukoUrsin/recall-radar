@@ -68,6 +68,13 @@ blockquote{margin:0 0 10px;padding:2px 0 2px 12px;border-left:2px solid var(--li
 .watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:10px}
 .wcard{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;transition:border-color .15s} .wcard:hover{border-color:var(--ink)}
 .w-rank{font-weight:660;color:var(--redInk);font-variant-numeric:tabular-nums;grid-row:span 2} .w-car{font-weight:620} .w-zone{color:var(--muted);font-size:14px}
+#fleetIn{width:100%;font:14px/1.5 ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-top:12px}
+.fleet-actions{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.fleet-sum{font-size:18px;margin:18px 0 10px} table.fleet{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+table.fleet th,table.fleet td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} table.fleet tr.hot td:first-child{box-shadow:inset 3px 0 0 #E5484D}
+table.fleet .chip.hot{background:#fdecec;color:#b4232a;border-radius:99px;padding:2px 8px;font-size:12px;display:inline-block;margin:0 4px 4px 0;white-space:nowrap}
+@media (max-width:640px){table.fleet th:nth-child(4),table.fleet td:nth-child(4){display:none}}
+.w-why{grid-column:2;font-size:12px;color:var(--muted);line-height:1.35}
 .w-stats{grid-column:2;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center} .w-stats b{color:var(--ink)}
 .w-score{grid-column:2;height:4px;background:#EEECE6;border-radius:4px;overflow:hidden;margin-top:6px} .w-score i{display:block;height:100%;background:var(--red);border-radius:4px}
 .watch .fine{grid-column:1/-1} .wcount{margin:8px 0 0}

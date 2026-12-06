@@ -1,6 +1,7 @@
 """Train + test (model.py), then write everything the app shows into app/public/data/ and numbers.json."""
 import json, os, re, sys, datetime
 exec(open('analysis/model.py').read())
+lgb_model = model   # backtest_month.py reuses the name 'model' for a dict
 import numpy as np, pandas as pd
 from zones import ZONE_NAME
 OUT = 'app/public/data'; os.makedirs(OUT + '/v', exist_ok=True)
@@ -57,7 +58,7 @@ for (mk, md), years in veh.items():
     yrs_out = {}
     for yr, zmap in years.items():
         tot = sum(int(tot_since[ci]) for ci in zmap.values())
-        if tot < 5: continue
+        if tot < 5 and not any(cur_rank.get(ci, 10**9) <= 100 for ci in zmap.values()): continue   # keep every watch-listed car
         zones_out = {}
         for zn, ci in zmap.items():
             series = cnt[ci, APP_M0:mcur + 1]
@@ -123,6 +124,7 @@ json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
 json.dump(nums, open('numbers.json', 'w'), indent=1)
 exec(open('analysis/flagship.py').read())
 exec(open('analysis/backtest_month.py').read())
+exec(open('analysis/extra.py').read())   # never-recalled precision, count-missed cases, reasons per flag
 exec(open('analysis/vehicle_facts.py').read())   # per-car complaint totals and full recall history
 print(json.dumps({k: v for k, v in nums.items() if k != 'monthly_precision_at_100_pct'}, indent=1))
 print('showcase top:', json.dumps(cand[:12], indent=1)[:5000])

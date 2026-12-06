@@ -57,13 +57,25 @@ async function live(q, res) {
     if (liveCache.size > 2000) liveCache.delete(liveCache.keys().next().value);
     send(res, 200, body, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
   } catch (e) {
-    send(res, 502, JSON.stringify({ error: 'NHTSA did not answer', since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
+    send(res, 200, JSON.stringify({ error: 'NHTSA did not answer', since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
   }
+}
+
+async function vins(q, res) {
+  const list = (q.get('v') || '').toUpperCase().split(',').map((s) => s.trim()).filter((s) => /^[A-HJ-NPR-Z0-9]{17}$/.test(s)).slice(0, 50);
+  if (!list.length) return send(res, 200, JSON.stringify({ results: [] }), { 'Content-Type': 'application/json' });
+  try {
+    const r = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVINValuesBatch/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'recall-radar/1.0' }, body: 'format=json&data=' + encodeURIComponent(list.join(';')), signal: AbortSignal.timeout(10000) });
+    const j = await r.json();
+    const by = new Map((j.Results || []).map((x) => [String(x.VIN || '').toUpperCase(), x]));
+    send(res, 200, JSON.stringify({ results: list.map((v) => { const x = by.get(v) || {}; return { make: x.Make || '', model: x.Model || '', year: x.ModelYear || '' }; }), source: 'vpic.nhtsa.dot.gov' }), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+  } catch { send(res, 200, JSON.stringify({ error: 'vPIC did not answer', results: [] }), { 'Content-Type': 'application/json' }); }
 }
 
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   if (u.pathname === '/api/live') return live(u.searchParams, res);
+  if (u.pathname === '/api/vins') return vins(u.searchParams, res);
   if (u.pathname === '/healthz') return send(res, 200, 'ok');
   let p;
   try { p = decodeURIComponent(u.pathname); } catch { return send(res, 400, 'bad path'); }

@@ -3,7 +3,7 @@ ZONES = [
     ('airbags', 'Airbags'), ('belts_seats', 'Seats & belts'), ('brakes', 'Brakes'), ('steering', 'Steering'),
     ('suspension', 'Suspension'), ('wheels_tires', 'Wheels & tires'), ('engine', 'Engine'), ('powertrain', 'Transmission & drive'),
     ('fuel_battery', 'Fuel & battery'), ('electrical', 'Electrical'), ('lights', 'Lights'), ('visibility', 'Windows, mirrors & wipers'),
-    ('camera', 'Rear camera'), ('driver_assist', 'Driver assist'), ('body', 'Body, doors & latches'),
+    ('camera', 'Rear camera'), ('driver_assist', 'Driver assist & speed control'), ('body', 'Body, doors & latches'),
 ]
 ZONE_NAME = dict(ZONES)
 

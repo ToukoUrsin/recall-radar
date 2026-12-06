@@ -1,11 +1,11 @@
-export const ZONE_NAME: Record<string, string> = {"airbags": "Airbags", "belts_seats": "Seats & belts", "brakes": "Brakes", "steering": "Steering", "suspension": "Suspension", "wheels_tires": "Wheels & tires", "engine": "Engine", "powertrain": "Transmission & drive", "fuel_battery": "Fuel & battery", "electrical": "Electrical", "lights": "Lights", "visibility": "Windows, mirrors & wipers", "camera": "Rear camera", "driver_assist": "Driver assist", "body": "Body, doors & latches"};
+export const ZONE_NAME: Record<string, string> = {"airbags": "Airbags", "belts_seats": "Seats & belts", "brakes": "Brakes", "steering": "Steering", "suspension": "Suspension", "wheels_tires": "Wheels & tires", "engine": "Engine", "powertrain": "Transmission & drive", "fuel_battery": "Fuel & battery", "electrical": "Electrical", "lights": "Lights", "visibility": "Windows, mirrors & wipers", "camera": "Rear camera", "driver_assist": "Driver assist & speed control", "body": "Body, doors & latches"};
 
 export type Zone = { c: [number, number][]; n: number; f?: number[]; p?: number; rank?: number; ex?: [string, string, string, boolean, boolean, number][] };
 export type Recall = [string, string, string, string, string, number, string];
 export type YearData = { zones: Record<string, Zone>; recalls: Recall[]; total: number };
 export type Vehicle = { make: string; model: string; years: Record<string, YearData> };
 export type Index = { m0: string; mcur: number; as_of: string; makes: [string, [string, string, string[], number][]][] };
-export type WatchRow = { rank: number; make: string; model: string; year: string; zone: string; p: number; n3: number; n12: number; slug: string; last_recall: string | null };
+export type WatchRow = { rank: number; make: string; model: string; year: string; zone: string; p: number; n3: number; n12: number; slug: string; last_recall: string | null; why?: [string, string, number][]; complaint_share?: number };
 
 const cache = new Map<string, Promise<any>>();
 export function getJSON<T>(url: string): Promise<T> {

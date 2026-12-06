@@ -8,14 +8,15 @@ Reads the complaints US drivers file with NHTSA, plus each car's recall history,
 
 ## The number
 
-In a backtest on 35 months the model never trained on (Jan 2023 – Nov 2025), **22.2%** of each month's top-100 list got an NHTSA recall on that part of that car within 12 months. Ranking by most complaints gets **15.2%**; the same model without complaint data gets **16%**; a "sudden jump" detector gets **14.1%**. The random base rate is 6.6%.
+In a backtest on 35 months the model never trained on (Jan 2023 – Nov 2025), **22.2%** of each month's top-100 list got an NHTSA recall on that part of that car within 12 months. Ranking by most complaints gets **15.2%**; the same model without complaint data gets **16%**; a "sudden jump" detector gets **14.2%**. The random base rate is 6.6%.
 
 - Model minus complaint count: +4.6 to +9.1 points (95% bootstrap interval, resampling months).
 - Model minus no-complaint model: +4.4 to +7.9 points.
 - Top 50: 23.7% vs 17.5%. AUC 0.759 vs 0.589.
 - Of 1079 vehicle recalls in the test window, 134 had their car and part on a top-100 list before the recall date (median 320 days ahead).
+- New problems only: re-ranked among car-parts NHTSA had never recalled before, the monthly top 100 got a first recall within a year **14.8%** of the time, vs 11.5% for complaint count (+0.5 to +5.8 points) and 10.7% for the model without complaints (base rate 4.6%). `analysis/extra.py`.
 
-Example: the 2018 Ram 2500's brakes (ABS / stability control) went on the list on 2022-02-01, with 49 complaints since 2019, and stayed on it for 34 months until NHTSA recall 24V896000 on 2024-11-27 (317,630 vehicles).
+Example (held-out): the 2018 Ford Explorer's body trim (A-pillar and roof trim detaching at speed) was #39 on the Mar 2023 list, when ranking by complaint count put it #218. It was on 11 of the 12 held-out lists before NHTSA recall 24V031000 on 2024-01-19 (1,889,110 vehicles, opened after an NHTSA investigation). `numbers.json` → `flagship.ranks` has its rank on every test list.
 
 ### Reproduce
 
@@ -34,7 +35,7 @@ Every number on the site and in the video is read from `numbers.json`.
 - **Label:** did NHTSA open a recall for that part on that car within 365 days, starting the day after the month ends?
 - **Model:** LightGBM, trained on Jan 2016 – Nov 2021, tested on Jan 2023 – Nov 2025 (2022 is left out so no training label overlaps the test). Baselines and ablation: raw 3-month complaint count, Poisson "surprise", and the same model with all complaint features removed.
 - **Per-car facts** (`analysis/vehicle_facts.py`, run by export.py): distinct complaints per car since 2015 and every recall campaign for that car, straight from the raw files.
-- **App:** Vite + TypeScript + three.js, no framework. Pages: the Ram 2500 replay, Check a car (3D view, monthly complaints per part, recalls, owner quotes, live check), this month's watch list, the proof page, and `#/lot`: all 35 backtest lists as a 3D lot of 3,500 cars (instanced meshes) where the recalled ones turn red. A tiny Node server (`server/server.mjs`, no dependencies) serves the static build and `/api/live`, which asks NHTSA's public complaints API for complaints filed since the snapshot (VINs that owners paste into complaints are masked; no locations kept).
+- **App:** Vite + TypeScript + three.js, no framework. Pages: the flagship replay (2018 Ford Explorer), Check a car (3D view, monthly complaints per part, recalls, owner quotes, live check), this month's watch list with the reasons behind each flag (LightGBM feature contributions, grouped), a fleet check (paste VINs or "year make model" lines; VINs are decoded by NHTSA's public vPIC API through `/api/vins` and not stored; CSV export), the proof page, and `#/lot`: all 35 backtest lists as a 3D lot of 3,500 cars (instanced meshes) where the recalled ones turn red. A tiny Node server (`server/server.mjs`, no dependencies) serves the static build and `/api/live`, which asks NHTSA's public complaints API for complaints filed since the snapshot (VINs that owners paste into complaints are masked; otherwise the text is shown as the owner filed it).
 
 ```
 NHTSA flat files ──> analysis/model.py (features, LightGBM, backtest) ──> analysis/export.py ──> numbers.json + app/public/data/*.json
@@ -51,9 +52,10 @@ Everything is real public NHTSA data. Nothing is simulated. The 3D vehicles are 
 - At the very top (25 per month) the model is no better than complaint count (20.5% vs 21.4%, interval -4.9 to +3.1 points).
 - About four in five flags do not become a recall within a year, and most recalls give no warning in complaints at all.
 - Complaints are unverified, and component coding is NHTSA's. A flag is not a finding of a defect and not safety advice. Check your VIN at nhtsa.gov/recalls.
-- Brand, part, recall history and car age carry most of the model's weight. Complaints add the lift: 22.2% with them vs 16.0% for the same model without (+4.4 to +7.9 points).
+- Brand, part, recall history and car age carry most of the model's weight: on average 14% of what pushes a pair onto a list comes from complaint signals. Complaints add the lift: 22.2% with them vs 16.0% for the same model without (+4.4 to +7.9 points).
 - Labels follow NHTSA's component codes. Tesla's Autosteer recall 23V-838 is coded Electrical, so it counts as an Electrical hit, not Driver assist; a recall coded to several parts counts for each.
 - NHTSA's live complaints API answers 400 with no results for some of the most-complained-about cars (e.g. 2021 F-150), so the live check can't run for them.
+- About a third of each month's top 100 are parts never recalled on that car before; the rest can be follow-up recalls of a part already recalled (precision 18.9% for new parts vs 24.6% for already-recalled ones in the model's own lists).
 - The test scored every model year; Check a car covers model years 2012 and newer.
 - US vehicles only. Data snapshot: complaints through 2026-11 for charts and scores.
 
