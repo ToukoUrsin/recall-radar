@@ -36,13 +36,19 @@ Every number on the site and in the video is read from `numbers.json`.
 - **Label:** did NHTSA open a recall for that part on that car within 365 days, starting the day after the month ends?
 - **Model:** LightGBM, trained on Jan 2016 – Nov 2021, tested on Jan 2023 – Nov 2025 (2022 is left out so no training label overlaps the test). Baselines and ablation: raw 3-month complaint count, Poisson "surprise", and the same model with all complaint features removed.
 - **Per-car facts** (`analysis/vehicle_facts.py`, run by export.py): distinct complaints per car since 2015 and every recall campaign for that car, straight from the raw files.
-- **App:** Vite + TypeScript + three.js, no framework. Pages: the flagship replay (2018 Ford Explorer), Check a car (model years 2012+ with complaints on file; 3D view, monthly complaints per part, recalls, owner quotes, live check), this month's watch list with the reasons behind each flag (LightGBM feature contributions, grouped), a fleet check (paste VINs or "year make model" lines; VINs are decoded by NHTSA's public vPIC API through `/api/vins` and not stored; CSV export), the proof page, and `#/lot`: all 35 backtest lists as a 3D lot of 3,500 cars (instanced meshes) where the recalled ones turn red. A tiny Node server (`server/server.mjs`, no dependencies) serves the static build and `/api/live`, which asks NHTSA's public complaints API for complaints filed since the snapshot (VINs that owners paste into complaints are masked; otherwise the text is shown as the owner filed it).
+- **App:** Vite + TypeScript + three.js, no framework. Pages: the flagship replay (2018 Ford Explorer), Check a car (model years 2012+ with complaints on file; 3D view, monthly complaints per part, recalls, owner quotes, live check), this month's watch list with the reasons behind each flag (LightGBM feature contributions, grouped), an RSS feed and JSON API of the watch list (`/feed.xml`, `/api/watch`), a fleet check (paste VINs or "year make model" lines; VINs are decoded by NHTSA's public vPIC API through `/api/vins` and not stored; CSV export), the proof page, and `#/lot`: all 35 backtest lists as a 3D lot of 3,500 cars (instanced meshes) where the recalled ones turn red. A tiny Node server (`server/server.mjs`, no dependencies) serves the static build and `/api/live`, which asks NHTSA's public complaints API for complaints filed since the snapshot (VINs that owners paste into complaints are masked; otherwise the text is shown as the owner filed it).
 
 ```
 NHTSA flat files ──> analysis/model.py (features, LightGBM, backtest) ──> analysis/export.py ──> numbers.json + app/public/data/*.json
                                                                                                 │
 api.nhtsa.gov (live complaints) ──> server/server.mjs ──> browser (TS + three.js) <──────────────┘
 ```
+
+### Use it from code
+
+- `GET /api/watch?make=TESLA&model=MODEL%20Y&year=2025`: this month's watch-list entries (rank, part, model score, complaint counts, top reasons, link). Omit filters for all 100.
+- `GET /feed.xml`: the same top 100 as an RSS feed, so a fleet or newsroom can subscribe.
+- `GET /api/live?make=&model=&year=`: complaints NHTSA received after the snapshot (proxied, VINs and emails masked).
 
 ## Real vs synthetic
 

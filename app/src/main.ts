@@ -264,7 +264,7 @@ async function radar() {
       <div class="w-rank">#${r.rank}</div><div class="w-main"><div class="w-car">${r.year} ${esc(title(r.make))} ${esc(title(r.model))}</div><div class="w-zone">${ZONE_NAME[r.zone] || r.zone}</div></div>
       <div class="w-stats"><span><b>${r.n3}</b> in 3 mo</span><span><b>${r.n12}</b> in 12 mo</span>${r.last_recall ? `<span class="chip done">Recalled ${fmtDate(r.last_recall)}</span>` : ''}</div>
       ${r.why?.length ? `<div class="w-why">Why: ${r.why.map(([, lab, s]: [string, string, number]) => `${lab} ${s}%`).join(' · ')}</div>` : ''}
-      <div class="w-score" title="Model score"><i style="width:${Math.round(r.p * 100)}%"></i></div></a>`).join('') + `<p class="muted fine">Showing ${rows.length} of ${W.watch.length}. Bar: model score (higher = more likely). "Recalled": NHTSA already recalled this part on this car at some point; the model also counts complaints that keep coming after a recall.</p>`;
+      <div class="w-score" title="Model score"><i style="width:${Math.round(r.p * 100)}%"></i></div></a>`).join('') + `<p class="muted fine">Showing ${rows.length} of ${W.watch.length}. Bar: model score (higher = more likely). "Recalled": NHTSA already recalled this part on this car at some point; the model also counts complaints that keep coming after a recall. The same list as an <a href="/feed.xml">RSS feed</a> and as <a href="/api/watch">JSON</a> for your own tools (filter with ?make=&amp;model=&amp;year=).</p>`;
   };
   (document.getElementById('nore') as HTMLInputElement).onchange = (e) => { hideRecalled = (e.target as HTMLInputElement).checked; draw(); };
   (document.getElementById('all') as HTMLInputElement).onchange = (e) => { showAll = (e.target as HTMLInputElement).checked; draw(); };

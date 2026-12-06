@@ -18,6 +18,22 @@ const liveCache = new Map();
 
 function send(res, code, body, headers = {}) { res.writeHead(code, headers); res.end(body); }
 
+// This month's top 100 for code and feed readers: /api/watch[?make=&model=&year=] and /feed.xml
+const WATCH = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/watch.json'), 'utf8'));
+const ZN = {"airbags": "Airbags", "belts_seats": "Seats & belts", "brakes": "Brakes", "steering": "Steering", "suspension": "Suspension", "wheels_tires": "Wheels & tires", "engine": "Engine", "powertrain": "Transmission & drive", "fuel_battery": "Fuel & battery", "electrical": "Electrical", "lights": "Lights", "visibility": "Windows, mirrors & wipers", "camera": "Rear camera", "driver_assist": "Driver assist & speed control", "body": "Body, doors & latches"}; // = app/src/data.ts ZONE_NAME
+const ttl = (s) => String(s).toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase());
+const xml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
+function watchApi(q, res) {
+  const mk = (q.get('make') || '').toUpperCase().trim(), md = (q.get('model') || '').toUpperCase().trim(), yr = (q.get('year') || '').replace(/\D/g, '');
+  const rows = WATCH.watch.filter((w) => (!mk || w.make === mk) && (!md || w.model === md) && (!yr || w.year === yr))
+    .map((w) => ({ rank: w.rank, make: w.make, model: w.model, year: w.year, part: ZN[w.zone] || w.zone, score: w.p, complaints_3mo: w.n3, complaints_12mo: w.n12, last_recall: w.last_recall, why: (w.why || []).map((x) => ({ reason: x[1], pct: x[2] })), page: `https://hk-devwoc.fly.dev/#/car/${w.slug}/${w.year}/${w.zone}` }));
+  send(res, 200, JSON.stringify({ as_of: WATCH.as_of, list: 'top 100 car-and-part pairs most likely to get an NHTSA recall within 12 months', score_note: 'score ranks pairs; it is not a probability. In the backtest, 22.2% of each top-100 list got a recall within a year.'.replace('22.2', NUMBERS.precision_pct.model), backtest_precision_pct: NUMBERS.precision_pct.model, count: rows.length, results: rows }, null, 1), { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=3600' });
+}
+function feed(res) {
+  const items = WATCH.watch.slice(0, 100).map((w) => `<item><title>#${w.rank} ${xml(w.year + ' ' + ttl(w.make) + ' ' + ttl(w.model))}: ${xml(ZN[w.zone] || w.zone)}</title><link>https://hk-devwoc.fly.dev/#/car/${w.slug}/${w.year}/${w.zone}</link><guid isPermaLink="false">${xml(WATCH.as_of + '-' + w.slug + '-' + w.year + '-' + w.zone)}</guid><description>${xml(`Rank ${w.rank} of 100 this month. Complaints in the last 12 months: ${w.n12}. Main reasons: ${(w.why || []).map((x) => x[1] + ' ' + x[2] + '%').join(', ')}.`)}</description></item>`).join('');
+  send(res, 200, `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Recall Radar watch list</title><link>https://hk-devwoc.fly.dev/#/watch</link><description>Each month, the 100 US car-and-part pairs most likely to be recalled within a year, from NHTSA complaints. A lead, not a finding of a defect. Data as of ${xml(WATCH.as_of)}.</description>${items}</channel></rss>`, { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+}
+
 function serveFile(req, res, file) {
   const ext = path.extname(file);
   const type = TYPES[ext] || 'application/octet-stream';
@@ -77,6 +93,8 @@ http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   if (u.pathname === '/api/live') return live(u.searchParams, res);
   if (u.pathname === '/api/vins') return vins(u.searchParams, res);
+  if (u.pathname === '/api/watch') return watchApi(u.searchParams, res);
+  if (u.pathname === '/feed.xml') return feed(res);
   if (u.pathname === '/healthz') return send(res, 200, 'ok');
   let p;
   try { p = decodeURIComponent(u.pathname); } catch { return send(res, 400, 'bad path'); }
