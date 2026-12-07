@@ -12,6 +12,24 @@
 "n12": 3,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+41
+],
+[
+"age",
+"Car age",
+38
+],
+[
+"complaints",
+"Complaints about this part",
+11
+]
+],
+"complaint_share": 20,
 "inv": []
 },
 {
@@ -25,6 +43,24 @@
 "n12": 3,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+42
+],
+[
+"brand",
+"Brand",
+36
+],
+[
+"complaints",
+"Complaints about this part",
+10
+]
+],
+"complaint_share": 22,
 "inv": []
 },
 {
@@ -38,6 +74,24 @@
 "n12": 12,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+47
+],
+[
+"age",
+"Car age",
+30
+],
+[
+"complaints",
+"Complaints about this part",
+16
+]
+],
+"complaint_share": 22,
 "inv": []
 },
 {
@@ -51,6 +105,24 @@
 "n12": 21,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+49
+],
+[
+"age",
+"Car age",
+22
+],
+[
+"complaints",
+"Complaints about this part",
+21
+]
+],
+"complaint_share": 28,
 "inv": [
 [
 "PE22002",
@@ -80,6 +152,24 @@ false
 "n12": 32,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+45
+],
+[
+"age",
+"Car age",
+26
+],
+[
+"complaints",
+"Complaints about this part",
+21
+]
+],
+"complaint_share": 29,
 "inv": []
 },
 {
@@ -93,6 +183,24 @@ false
 "n12": 6,
 "slug": "tesla-cybertruck",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+46
+],
+[
+"age",
+"Car age",
+31
+],
+[
+"complaints",
+"Complaints about this part",
+15
+]
+],
+"complaint_share": 23,
 "inv": []
 },
 {
@@ -106,6 +214,24 @@ false
 "n12": 158,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+43
+],
+[
+"age",
+"Car age",
+26
+],
+[
+"complaints",
+"Complaints about this part",
+24
+]
+],
+"complaint_share": 29,
 "inv": []
 },
 {
@@ -119,6 +245,24 @@ false
 "n12": 15,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+52
+],
+[
+"age",
+"Car age",
+27
+],
+[
+"complaints",
+"Complaints about this part",
+14
+]
+],
+"complaint_share": 21,
 "inv": []
 },
 {
@@ -132,6 +276,24 @@ false
 "n12": 7,
 "slug": "tesla-cybertruck",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+55
+],
+[
+"age",
+"Car age",
+27
+],
+[
+"complaints",
+"Complaints about this part",
+9
+]
+],
+"complaint_share": 18,
 "inv": []
 },
 {
@@ -145,6 +307,24 @@ false
 "n12": 29,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+51
+],
+[
+"age",
+"Car age",
+21
+],
+[
+"complaints",
+"Complaints about this part",
+21
+]
+],
+"complaint_share": 27,
 "inv": [
 [
 "DP23002",
@@ -174,6 +354,24 @@ false
 "n12": 10,
 "slug": "tesla-model-x",
 "last_recall": "2023-07-14",
+"why": [
+[
+"brand",
+"Brand",
+45
+],
+[
+"complaints",
+"Complaints about this part",
+22
+],
+[
+"age",
+"Car age",
+20
+]
+],
+"complaint_share": 29,
 "inv": [
 [
 "DP23002",
@@ -193,6 +391,24 @@ false
 "n12": 6,
 "slug": "honda-hr-v",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+47
+],
+[
+"history",
+"Recall history",
+30
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -206,6 +422,24 @@ false
 "n12": 70,
 "slug": "tesla-model-y",
 "last_recall": "2023-07-14",
+"why": [
+[
+"brand",
+"Brand",
+39
+],
+[
+"complaints",
+"Complaints about this part",
+23
+],
+[
+"age",
+"Car age",
+18
+]
+],
+"complaint_share": 33,
 "inv": [
 [
 "DP23002",
@@ -235,6 +469,24 @@ false
 "n12": 46,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+51
+],
+[
+"age",
+"Car age",
+24
+],
+[
+"complaints",
+"Complaints about this part",
+14
+]
+],
+"complaint_share": 24,
 "inv": [
 [
 "PE22002",
@@ -264,6 +516,24 @@ false
 "n12": 14,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+41
+],
+[
+"brand",
+"Brand",
+39
+],
+[
+"part",
+"Type of part",
+5
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -277,6 +547,24 @@ false
 "n12": 10,
 "slug": "honda-accord",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+30
+],
+[
+"brand",
+"Brand",
+12
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -290,6 +578,24 @@ false
 "n12": 17,
 "slug": "honda-accord",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+50
+],
+[
+"history",
+"Recall history",
+30
+],
+[
+"brand",
+"Brand",
+14
+]
+],
+"complaint_share": 1,
 "inv": []
 },
 {
@@ -303,6 +609,24 @@ false
 "n12": 5,
 "slug": "honda-civic",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+47
+],
+[
+"history",
+"Recall history",
+31
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -316,6 +640,24 @@ false
 "n12": 8,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+59
+],
+[
+"age",
+"Car age",
+12
+],
+[
+"part",
+"Type of part",
+11
+]
+],
+"complaint_share": 18,
 "inv": []
 },
 {
@@ -329,6 +671,24 @@ false
 "n12": 4,
 "slug": "tesla-model-s",
 "last_recall": "2022-04-12",
+"why": [
+[
+"brand",
+"Brand",
+65
+],
+[
+"age",
+"Car age",
+13
+],
+[
+"brandpart",
+"Same part across the brand",
+8
+]
+],
+"complaint_share": 17,
 "inv": [
 [
 "DP23002",
@@ -358,6 +718,24 @@ false
 "n12": 7,
 "slug": "honda-cr-v",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+32
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -371,6 +749,24 @@ false
 "n12": 3,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+44
+],
+[
+"brand",
+"Brand",
+43
+],
+[
+"brandpart",
+"Same part across the brand",
+6
+]
+],
+"complaint_share": 10,
 "inv": [
 [
 "EA26002",
@@ -380,11 +776,6 @@ true
 [
 "PE25012",
 "2025-10-07",
-true
-],
-[
-"AQ25002",
-"2025-08-20",
 true
 ]
 ]
@@ -400,6 +791,24 @@ true
 "n12": 8,
 "slug": "tesla-model-y",
 "last_recall": "2022-09-19",
+"why": [
+[
+"brand",
+"Brand",
+60
+],
+[
+"part",
+"Type of part",
+16
+],
+[
+"age",
+"Car age",
+7
+]
+],
+"complaint_share": 12,
 "inv": []
 },
 {
@@ -413,6 +822,24 @@ true
 "n12": 2,
 "slug": "honda-civic",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+50
+],
+[
+"history",
+"Recall history",
+31
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 1,
 "inv": []
 },
 {
@@ -426,6 +853,24 @@ true
 "n12": 54,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+45
+],
+[
+"age",
+"Car age",
+26
+],
+[
+"complaints",
+"Complaints about this part",
+8
+]
+],
+"complaint_share": 22,
 "inv": []
 },
 {
@@ -439,6 +884,24 @@ true
 "n12": 10,
 "slug": "ram-3500",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+44
+],
+[
+"age",
+"Car age",
+42
+],
+[
+"complaints",
+"Complaints about this part",
+6
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -452,6 +915,24 @@ true
 "n12": 2,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+55
+],
+[
+"age",
+"Car age",
+33
+],
+[
+"part",
+"Type of part",
+5
+]
+],
+"complaint_share": 7,
 "inv": []
 },
 {
@@ -465,6 +946,24 @@ true
 "n12": 41,
 "slug": "tesla-model-y",
 "last_recall": "2024-02-27",
+"why": [
+[
+"brand",
+"Brand",
+37
+],
+[
+"complaints",
+"Complaints about this part",
+21
+],
+[
+"age",
+"Car age",
+15
+]
+],
+"complaint_share": 37,
 "inv": [
 [
 "DP23002",
@@ -494,6 +993,24 @@ false
 "n12": 2,
 "slug": "honda-hr-v",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+50
+],
+[
+"history",
+"Recall history",
+31
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -507,6 +1024,24 @@ false
 "n12": 11,
 "slug": "honda-odyssey",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+32
+],
+[
+"brand",
+"Brand",
+14
+]
+],
+"complaint_share": 0,
 "inv": [
 [
 "PE25018",
@@ -536,6 +1071,24 @@ false
 "n12": 2,
 "slug": "tesla-robotaxi-cybercab",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+47
+],
+[
+"brand",
+"Brand",
+41
+],
+[
+"brandpart",
+"Same part across the brand",
+7
+]
+],
+"complaint_share": 7,
 "inv": [
 [
 "DP26010",
@@ -560,6 +1113,24 @@ true
 "n12": 5,
 "slug": "honda-civic",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+52
+],
+[
+"history",
+"Recall history",
+31
+],
+[
+"brand",
+"Brand",
+16
+]
+],
+"complaint_share": 1,
 "inv": []
 },
 {
@@ -573,6 +1144,24 @@ true
 "n12": 44,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+46
+],
+[
+"age",
+"Car age",
+39
+],
+[
+"complaints",
+"Complaints about this part",
+11
+]
+],
+"complaint_share": 15,
 "inv": []
 },
 {
@@ -586,6 +1175,24 @@ true
 "n12": 24,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+46
+],
+[
+"age",
+"Car age",
+35
+],
+[
+"complaints",
+"Complaints about this part",
+9
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -599,6 +1206,24 @@ true
 "n12": 46,
 "slug": "tesla-model-y",
 "last_recall": "2024-02-27",
+"why": [
+[
+"brand",
+"Brand",
+37
+],
+[
+"complaints",
+"Complaints about this part",
+24
+],
+[
+"history",
+"Recall history",
+13
+]
+],
+"complaint_share": 40,
 "inv": [
 [
 "DP23002",
@@ -628,6 +1253,24 @@ false
 "n12": 11,
 "slug": "ram-1500",
 "last_recall": "2022-12-08",
+"why": [
+[
+"brand",
+"Brand",
+40
+],
+[
+"part",
+"Type of part",
+19
+],
+[
+"history",
+"Recall history",
+14
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -641,6 +1284,24 @@ false
 "n12": 31,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+41
+],
+[
+"brand",
+"Brand",
+37
+],
+[
+"complaints",
+"Complaints about this part",
+18
+]
+],
+"complaint_share": 20,
 "inv": []
 },
 {
@@ -654,6 +1315,24 @@ false
 "n12": 5,
 "slug": "ram-3500",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+54
+],
+[
+"brand",
+"Brand",
+36
+],
+[
+"part",
+"Type of part",
+7
+]
+],
+"complaint_share": 3,
 "inv": []
 },
 {
@@ -667,6 +1346,24 @@ false
 "n12": 51,
 "slug": "ram-1500",
 "last_recall": "2026-04-09",
+"why": [
+[
+"age",
+"Car age",
+43
+],
+[
+"brand",
+"Brand",
+29
+],
+[
+"complaints",
+"Complaints about this part",
+16
+]
+],
+"complaint_share": 22,
 "inv": []
 },
 {
@@ -680,6 +1377,24 @@ false
 "n12": 5,
 "slug": "tesla-model-s",
 "last_recall": "2023-07-14",
+"why": [
+[
+"brand",
+"Brand",
+59
+],
+[
+"age",
+"Car age",
+22
+],
+[
+"brandpart",
+"Same part across the brand",
+8
+]
+],
+"complaint_share": 15,
 "inv": [
 [
 "DP23002",
@@ -699,6 +1414,24 @@ false
 "n12": 2,
 "slug": "honda-cr-v",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+33
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -712,6 +1445,24 @@ false
 "n12": 8,
 "slug": "tesla-model-3",
 "last_recall": "2022-09-19",
+"why": [
+[
+"brand",
+"Brand",
+65
+],
+[
+"part",
+"Type of part",
+14
+],
+[
+"age",
+"Car age",
+10
+]
+],
+"complaint_share": 7,
 "inv": []
 },
 {
@@ -725,6 +1476,24 @@ false
 "n12": 2,
 "slug": "mercedes-benz-glc-300",
 "last_recall": "2026-05-01",
+"why": [
+[
+"age",
+"Car age",
+51
+],
+[
+"brand",
+"Brand",
+29
+],
+[
+"history",
+"Recall history",
+11
+]
+],
+"complaint_share": 3,
 "inv": []
 },
 {
@@ -738,6 +1507,24 @@ false
 "n12": 17,
 "slug": "tesla-cybertruck",
 "last_recall": "2024-04-17",
+"why": [
+[
+"brand",
+"Brand",
+52
+],
+[
+"age",
+"Car age",
+26
+],
+[
+"complaints",
+"Complaints about this part",
+14
+]
+],
+"complaint_share": 22,
 "inv": []
 },
 {
@@ -751,6 +1538,24 @@ false
 "n12": 7,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+50
+],
+[
+"age",
+"Car age",
+44
+],
+[
+"brandpart",
+"Same part across the brand",
+5
+]
+],
+"complaint_share": 6,
 "inv": []
 },
 {
@@ -764,6 +1569,24 @@ false
 "n12": 8,
 "slug": "tesla-model-3",
 "last_recall": "2022-09-19",
+"why": [
+[
+"brand",
+"Brand",
+65
+],
+[
+"part",
+"Type of part",
+15
+],
+[
+"age",
+"Car age",
+7
+]
+],
+"complaint_share": 8,
 "inv": []
 },
 {
@@ -777,6 +1600,24 @@ false
 "n12": 4,
 "slug": "ram-2500",
 "last_recall": "2025-12-01",
+"why": [
+[
+"part",
+"Type of part",
+44
+],
+[
+"brand",
+"Brand",
+22
+],
+[
+"history",
+"Recall history",
+21
+]
+],
+"complaint_share": 3,
 "inv": []
 },
 {
@@ -790,6 +1631,24 @@ false
 "n12": 5,
 "slug": "honda-pilot",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+33
+],
+[
+"brand",
+"Brand",
+12
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -803,6 +1662,24 @@ false
 "n12": 3,
 "slug": "zeekr-rt-ojai",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+71
+],
+[
+"brand",
+"Brand",
+16
+],
+[
+"part",
+"Type of part",
+8
+]
+],
+"complaint_share": 5,
 "inv": []
 },
 {
@@ -816,6 +1693,24 @@ false
 "n12": 118,
 "slug": "jeep-wrangler",
 "last_recall": null,
+"why": [
+[
+"complaints",
+"Complaints about this part",
+40
+],
+[
+"age",
+"Car age",
+38
+],
+[
+"part",
+"Type of part",
+10
+]
+],
+"complaint_share": 49,
 "inv": []
 },
 {
@@ -829,6 +1724,24 @@ false
 "n12": 5,
 "slug": "rivian-r1s",
 "last_recall": "2026-11-27",
+"why": [
+[
+"age",
+"Car age",
+57
+],
+[
+"history",
+"Recall history",
+19
+],
+[
+"brand",
+"Brand",
+15
+]
+],
+"complaint_share": 5,
 "inv": []
 },
 {
@@ -842,6 +1755,24 @@ false
 "n12": 2,
 "slug": "lincoln-navigator",
 "last_recall": "2026-10-20",
+"why": [
+[
+"age",
+"Car age",
+45
+],
+[
+"history",
+"Recall history",
+29
+],
+[
+"part",
+"Type of part",
+14
+]
+],
+"complaint_share": 4,
 "inv": []
 },
 {
@@ -855,6 +1786,24 @@ false
 "n12": 6,
 "slug": "tesla-cybertruck",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+59
+],
+[
+"age",
+"Car age",
+30
+],
+[
+"brandpart",
+"Same part across the brand",
+6
+]
+],
+"complaint_share": 7,
 "inv": []
 },
 {
@@ -868,6 +1817,24 @@ false
 "n12": 10,
 "slug": "tesla-model-3",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+57
+],
+[
+"age",
+"Car age",
+34
+],
+[
+"brandpart",
+"Same part across the brand",
+6
+]
+],
+"complaint_share": 9,
 "inv": []
 },
 {
@@ -881,6 +1848,24 @@ false
 "n12": 10,
 "slug": "tesla-model-3",
 "last_recall": "2025-01-06",
+"why": [
+[
+"brand",
+"Brand",
+38
+],
+[
+"age",
+"Car age",
+26
+],
+[
+"complaints",
+"Complaints about this part",
+19
+]
+],
+"complaint_share": 26,
 "inv": [
 [
 "EA26002",
@@ -893,9 +1878,9 @@ true
 true
 ],
 [
-"AQ25002",
-"2025-08-20",
-true
+"PE24033",
+"2025-01-06",
+false
 ]
 ]
 },
@@ -910,6 +1895,24 @@ true
 "n12": 20,
 "slug": "ram-3500",
 "last_recall": "2026-04-09",
+"why": [
+[
+"age",
+"Car age",
+54
+],
+[
+"brand",
+"Brand",
+28
+],
+[
+"complaints",
+"Complaints about this part",
+8
+]
+],
+"complaint_share": 13,
 "inv": []
 },
 {
@@ -923,6 +1926,24 @@ true
 "n12": 10,
 "slug": "ford-explorer",
 "last_recall": "2026-07-21",
+"why": [
+[
+"age",
+"Car age",
+44
+],
+[
+"history",
+"Recall history",
+20
+],
+[
+"part",
+"Type of part",
+18
+]
+],
+"complaint_share": 10,
 "inv": []
 },
 {
@@ -936,6 +1957,24 @@ true
 "n12": 4,
 "slug": "tesla-cybertruck",
 "last_recall": "2025-10-14",
+"why": [
+[
+"age",
+"Car age",
+50
+],
+[
+"brand",
+"Brand",
+37
+],
+[
+"brandpart",
+"Same part across the brand",
+6
+]
+],
+"complaint_share": 8,
 "inv": [
 [
 "EA26002",
@@ -960,6 +1999,24 @@ true
 "n12": 22,
 "slug": "toyota-camry-hybrid",
 "last_recall": "2026-08-06",
+"why": [
+[
+"age",
+"Car age",
+47
+],
+[
+"part",
+"Type of part",
+23
+],
+[
+"history",
+"Recall history",
+22
+]
+],
+"complaint_share": 8,
 "inv": []
 },
 {
@@ -973,6 +2030,24 @@ true
 "n12": 10,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+46
+],
+[
+"brand",
+"Brand",
+36
+],
+[
+"sister",
+"Same part, other model years",
+7
+]
+],
+"complaint_share": 15,
 "inv": []
 },
 {
@@ -986,6 +2061,24 @@ true
 "n12": 15,
 "slug": "honda-odyssey",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+32
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": [
 [
 "PE25018",
@@ -1015,6 +2108,24 @@ false
 "n12": 19,
 "slug": "tesla-model-3",
 "last_recall": "2024-02-27",
+"why": [
+[
+"brand",
+"Brand",
+48
+],
+[
+"complaints",
+"Complaints about this part",
+19
+],
+[
+"age",
+"Car age",
+16
+]
+],
+"complaint_share": 31,
 "inv": [
 [
 "DP23002",
@@ -1044,6 +2155,24 @@ false
 "n12": 12,
 "slug": "tesla-model-3",
 "last_recall": "2025-10-10",
+"why": [
+[
+"brand",
+"Brand",
+38
+],
+[
+"age",
+"Car age",
+33
+],
+[
+"complaints",
+"Complaints about this part",
+20
+]
+],
+"complaint_share": 28,
 "inv": [
 [
 "EA26002",
@@ -1056,9 +2185,9 @@ true
 true
 ],
 [
-"AQ25002",
-"2025-08-20",
-true
+"PE24033",
+"2025-01-06",
+false
 ]
 ]
 },
@@ -1073,6 +2202,24 @@ true
 "n12": 12,
 "slug": "ram-1500",
 "last_recall": "2022-12-08",
+"why": [
+[
+"brand",
+"Brand",
+47
+],
+[
+"part",
+"Type of part",
+16
+],
+[
+"age",
+"Car age",
+14
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -1086,6 +2233,24 @@ true
 "n12": 23,
 "slug": "ram-1500",
 "last_recall": "2022-10-13",
+"why": [
+[
+"brand",
+"Brand",
+54
+],
+[
+"age",
+"Car age",
+10
+],
+[
+"sister",
+"Same part, other model years",
+10
+]
+],
+"complaint_share": 25,
 "inv": []
 },
 {
@@ -1099,6 +2264,24 @@ true
 "n12": 59,
 "slug": "ram-1500",
 "last_recall": "2022-10-13",
+"why": [
+[
+"brand",
+"Brand",
+55
+],
+[
+"age",
+"Car age",
+18
+],
+[
+"sister",
+"Same part, other model years",
+12
+]
+],
+"complaint_share": 19,
 "inv": [
 [
 "PE24018",
@@ -1128,6 +2311,24 @@ true
 "n12": 11,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+46
+],
+[
+"age",
+"Car age",
+43
+],
+[
+"brandpart",
+"Same part across the brand",
+4
+]
+],
+"complaint_share": 11,
 "inv": []
 },
 {
@@ -1141,6 +2342,24 @@ true
 "n12": 12,
 "slug": "tesla-model-y",
 "last_recall": "2025-05-29",
+"why": [
+[
+"brand",
+"Brand",
+44
+],
+[
+"age",
+"Car age",
+36
+],
+[
+"complaints",
+"Complaints about this part",
+8
+]
+],
+"complaint_share": 13,
 "inv": []
 },
 {
@@ -1154,6 +2373,24 @@ true
 "n12": 12,
 "slug": "kia-telluride",
 "last_recall": "2026-06-02",
+"why": [
+[
+"age",
+"Car age",
+63
+],
+[
+"history",
+"Recall history",
+14
+],
+[
+"part",
+"Type of part",
+10
+]
+],
+"complaint_share": 8,
 "inv": []
 },
 {
@@ -1167,6 +2404,24 @@ true
 "n12": 13,
 "slug": "ram-2500",
 "last_recall": "2026-04-09",
+"why": [
+[
+"age",
+"Car age",
+54
+],
+[
+"brand",
+"Brand",
+30
+],
+[
+"history",
+"Recall history",
+7
+]
+],
+"complaint_share": 9,
 "inv": []
 },
 {
@@ -1180,6 +2435,24 @@ true
 "n12": 13,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+46
+],
+[
+"age",
+"Car age",
+44
+],
+[
+"complaints",
+"Complaints about this part",
+6
+]
+],
+"complaint_share": 10,
 "inv": []
 },
 {
@@ -1193,6 +2466,24 @@ true
 "n12": 4,
 "slug": "toyota-land-cruiser-hybrid",
 "last_recall": "2026-10-14",
+"why": [
+[
+"age",
+"Car age",
+56
+],
+[
+"history",
+"Recall history",
+22
+],
+[
+"part",
+"Type of part",
+17
+]
+],
+"complaint_share": 4,
 "inv": []
 },
 {
@@ -1206,6 +2497,24 @@ true
 "n12": 3,
 "slug": "mercedes-benz-gle-350-4matic",
 "last_recall": "2025-12-12",
+"why": [
+[
+"age",
+"Car age",
+36
+],
+[
+"brand",
+"Brand",
+25
+],
+[
+"history",
+"Recall history",
+17
+]
+],
+"complaint_share": 8,
 "inv": []
 },
 {
@@ -1219,6 +2528,24 @@ true
 "n12": 2,
 "slug": "porsche-911",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+57
+],
+[
+"brand",
+"Brand",
+41
+],
+[
+"brandpart",
+"Same part across the brand",
+1
+]
+],
+"complaint_share": 2,
 "inv": []
 },
 {
@@ -1232,6 +2559,24 @@ true
 "n12": 2,
 "slug": "honda-hr-v",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+91
+],
+[
+"part",
+"Type of part",
+9
+],
+[
+"car",
+"Complaints about the whole car",
+0
+]
+],
+"complaint_share": 0,
 "inv": []
 },
 {
@@ -1245,6 +2590,24 @@ true
 "n12": 24,
 "slug": "honda-pilot",
 "last_recall": "2026-01-29",
+"why": [
+[
+"age",
+"Car age",
+26
+],
+[
+"part",
+"Type of part",
+23
+],
+[
+"history",
+"Recall history",
+22
+]
+],
+"complaint_share": 18,
 "inv": [
 [
 "PE25017",
@@ -1274,6 +2637,24 @@ false
 "n12": 5,
 "slug": "lucid-air",
 "last_recall": "2026-08-20",
+"why": [
+[
+"age",
+"Car age",
+63
+],
+[
+"history",
+"Recall history",
+16
+],
+[
+"brand",
+"Brand",
+15
+]
+],
+"complaint_share": 2,
 "inv": []
 },
 {
@@ -1287,6 +2668,24 @@ false
 "n12": 13,
 "slug": "kia-carnival-hybrid",
 "last_recall": "2026-01-26",
+"why": [
+[
+"age",
+"Car age",
+52
+],
+[
+"brand",
+"Brand",
+20
+],
+[
+"history",
+"Recall history",
+11
+]
+],
+"complaint_share": 16,
 "inv": []
 },
 {
@@ -1300,6 +2699,24 @@ false
 "n12": 2,
 "slug": "honda-cr-v",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+90
+],
+[
+"part",
+"Type of part",
+9
+],
+[
+"sister",
+"Same part, other model years",
+1
+]
+],
+"complaint_share": 1,
 "inv": []
 },
 {
@@ -1313,6 +2730,24 @@ false
 "n12": 5,
 "slug": "toyota-sienna-hybrid",
 "last_recall": "2026-10-20",
+"why": [
+[
+"age",
+"Car age",
+49
+],
+[
+"history",
+"Recall history",
+26
+],
+[
+"part",
+"Type of part",
+24
+]
+],
+"complaint_share": 1,
 "inv": []
 },
 {
@@ -1326,6 +2761,24 @@ false
 "n12": 3,
 "slug": "chevrolet-bolt-ev",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+87
+],
+[
+"part",
+"Type of part",
+8
+],
+[
+"brandpart",
+"Same part across the brand",
+5
+]
+],
+"complaint_share": 5,
 "inv": []
 },
 {
@@ -1339,6 +2792,24 @@ false
 "n12": 11,
 "slug": "ram-1500",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+58
+],
+[
+"brand",
+"Brand",
+36
+],
+[
+"part",
+"Type of part",
+2
+]
+],
+"complaint_share": 4,
 "inv": []
 },
 {
@@ -1352,6 +2823,24 @@ false
 "n12": 2,
 "slug": "honda-cr-v",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+83
+],
+[
+"brandpart",
+"Same part across the brand",
+8
+],
+[
+"part",
+"Type of part",
+7
+]
+],
+"complaint_share": 10,
 "inv": []
 },
 {
@@ -1365,6 +2854,24 @@ false
 "n12": 10,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+53
+],
+[
+"age",
+"Car age",
+37
+],
+[
+"brandpart",
+"Same part across the brand",
+5
+]
+],
+"complaint_share": 10,
 "inv": []
 },
 {
@@ -1378,6 +2885,24 @@ false
 "n12": 2,
 "slug": "hyundai-palisade-hybrid",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+84
+],
+[
+"brandpart",
+"Same part across the brand",
+9
+],
+[
+"part",
+"Type of part",
+7
+]
+],
+"complaint_share": 9,
 "inv": []
 },
 {
@@ -1391,6 +2916,24 @@ false
 "n12": 2,
 "slug": "honda-cr-v-hybrid",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+67
+],
+[
+"part",
+"Type of part",
+18
+],
+[
+"brand",
+"Brand",
+8
+]
+],
+"complaint_share": 7,
 "inv": []
 },
 {
@@ -1404,6 +2947,24 @@ false
 "n12": 3,
 "slug": "ford-bronco",
 "last_recall": "2026-06-24",
+"why": [
+[
+"age",
+"Car age",
+48
+],
+[
+"history",
+"Recall history",
+22
+],
+[
+"brand",
+"Brand",
+16
+]
+],
+"complaint_share": 2,
 "inv": []
 },
 {
@@ -1417,6 +2978,24 @@ false
 "n12": 59,
 "slug": "tesla-model-y",
 "last_recall": "2025-10-10",
+"why": [
+[
+"age",
+"Car age",
+46
+],
+[
+"brand",
+"Brand",
+34
+],
+[
+"complaints",
+"Complaints about this part",
+13
+]
+],
+"complaint_share": 18,
 "inv": [
 [
 "EA26002",
@@ -1429,9 +3008,9 @@ true
 true
 ],
 [
-"AQ25002",
-"2025-08-20",
-true
+"PE24033",
+"2025-01-06",
+false
 ]
 ]
 },
@@ -1446,6 +3025,24 @@ true
 "n12": 16,
 "slug": "volkswagen-tiguan",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+33
+],
+[
+"brand",
+"Brand",
+32
+],
+[
+"complaints",
+"Complaints about this part",
+24
+]
+],
+"complaint_share": 35,
 "inv": []
 },
 {
@@ -1459,6 +3056,24 @@ true
 "n12": 14,
 "slug": "ram-2500",
 "last_recall": "2026-10-06",
+"why": [
+[
+"age",
+"Car age",
+43
+],
+[
+"brand",
+"Brand",
+32
+],
+[
+"history",
+"Recall history",
+11
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -1472,6 +3087,24 @@ true
 "n12": 11,
 "slug": "honda-odyssey",
 "last_recall": "2026-05-21",
+"why": [
+[
+"part",
+"Type of part",
+49
+],
+[
+"history",
+"Recall history",
+33
+],
+[
+"brand",
+"Brand",
+13
+]
+],
+"complaint_share": 0,
 "inv": [
 [
 "PE25018",
@@ -1501,6 +3134,24 @@ false
 "n12": 4,
 "slug": "chevrolet-bolt-ev",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+83
+],
+[
+"brandpart",
+"Same part across the brand",
+8
+],
+[
+"part",
+"Type of part",
+8
+]
+],
+"complaint_share": 10,
 "inv": []
 },
 {
@@ -1514,6 +3165,24 @@ false
 "n12": 6,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+54
+],
+[
+"brand",
+"Brand",
+41
+],
+[
+"part",
+"Type of part",
+4
+]
+],
+"complaint_share": 2,
 "inv": []
 },
 {
@@ -1527,6 +3196,24 @@ false
 "n12": 31,
 "slug": "ram-1500",
 "last_recall": "2022-10-13",
+"why": [
+[
+"brand",
+"Brand",
+58
+],
+[
+"age",
+"Car age",
+14
+],
+[
+"sister",
+"Same part, other model years",
+11
+]
+],
+"complaint_share": 19,
 "inv": []
 },
 {
@@ -1540,6 +3227,24 @@ false
 "n12": 7,
 "slug": "ram-1500",
 "last_recall": "2022-12-08",
+"why": [
+[
+"brand",
+"Brand",
+45
+],
+[
+"part",
+"Type of part",
+22
+],
+[
+"history",
+"Recall history",
+18
+]
+],
+"complaint_share": 15,
 "inv": []
 },
 {
@@ -1553,6 +3258,24 @@ false
 "n12": 11,
 "slug": "ford-bronco",
 "last_recall": "2026-06-24",
+"why": [
+[
+"age",
+"Car age",
+27
+],
+[
+"history",
+"Recall history",
+27
+],
+[
+"brand",
+"Brand",
+16
+]
+],
+"complaint_share": 15,
 "inv": []
 },
 {
@@ -1566,6 +3289,24 @@ false
 "n12": 6,
 "slug": "ram-1500",
 "last_recall": "2026-07-30",
+"why": [
+[
+"age",
+"Car age",
+33
+],
+[
+"brand",
+"Brand",
+24
+],
+[
+"history",
+"Recall history",
+23
+]
+],
+"complaint_share": 4,
 "inv": []
 },
 {
@@ -1579,6 +3320,24 @@ false
 "n12": 12,
 "slug": "bmw-x5",
 "last_recall": null,
+"why": [
+[
+"age",
+"Car age",
+46
+],
+[
+"brand",
+"Brand",
+34
+],
+[
+"complaints",
+"Complaints about this part",
+8
+]
+],
+"complaint_share": 14,
 "inv": []
 },
 {
@@ -1592,6 +3351,24 @@ false
 "n12": 22,
 "slug": "ford-f-150",
 "last_recall": "2023-07-21",
+"why": [
+[
+"complaints",
+"Complaints about this part",
+30
+],
+[
+"history",
+"Recall history",
+24
+],
+[
+"age",
+"Car age",
+24
+]
+],
+"complaint_share": 39,
 "inv": []
 },
 {
@@ -1605,6 +3382,24 @@ false
 "n12": 3,
 "slug": "tesla-model-y",
 "last_recall": null,
+"why": [
+[
+"brand",
+"Brand",
+71
+],
+[
+"age",
+"Car age",
+27
+],
+[
+"sister",
+"Same part, other model years",
+2
+]
+],
+"complaint_share": 2,
 "inv": []
 }
 ]

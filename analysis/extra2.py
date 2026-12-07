@@ -12,6 +12,7 @@ inv['z'] = inv['COMPNAME'].map(_zone)
 inv['od'] = pd.to_datetime(inv['ODATE'], format='%Y%m%d', errors='coerce')
 inv['key'] = inv['MAKE'].str.upper().str.strip() + '|' + inv['MODEL'].str.upper().str.strip() + '|' + inv['YEAR'].astype(str).str.strip()
 inv = inv.dropna(subset=['z', 'od'])
+inv = inv[~inv['NHTSA'].astype(str).str.upper().str.startswith('AQ')]   # AQ = audit queries: checks on how a recall is run (e.g. rental fleets), not defect investigations
 first_inv = inv.groupby(['key', 'z'])['od'].min().to_dict()
 inv_acts = {}
 for _k, _z, _a, _d in zip(inv['key'], inv['z'], inv['NHTSA'], inv['od'].dt.strftime('%Y-%m-%d')): inv_acts.setdefault((_k, _z), set()).add((_a, _d))
@@ -82,6 +83,7 @@ _t = pd.Timestamp(mstart(mcur)); _open = inv['CDATE'].fillna('').astype(str).str
 _ia = {}
 for _k, _z, _a, _d, _o in zip(inv['key'], inv['z'], inv['NHTSA'], inv['od'], _open):
     if _d < _t: _ia.setdefault((_k, _z), []).append((_a, str(_d.date()), bool(_o)))
+watch = json.load(open(f'{OUT}/watch.json'))['watch']   # re-read: keeps the reasons extra.py added to each row
 for w in watch:
     acts = sorted(_ia.get((f"{w['make']}|{w['model']}|{w['year']}", w['zone']), []), key=lambda x: x[1], reverse=True)
     w['inv'] = [list(x) for x in acts[:3]]

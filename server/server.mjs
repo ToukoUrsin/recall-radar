@@ -62,7 +62,7 @@ async function live(q, res) {
   try {
     let r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) { await new Promise((ok) => setTimeout(ok, 400)); r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(8000) }); }
-    if (!r.ok) throw new Error('nhtsa ' + r.status);
+    if (!r.ok) { const e = new Error('nhtsa ' + r.status); e.status = r.status; throw e; }
     const j = await r.json();
     const items = (j.results || []).map((x) => {
       const [mm, dd, yy] = String(x.dateComplaintFiled || '').split('/');
@@ -74,7 +74,7 @@ async function live(q, res) {
     if (liveCache.size > 2000) liveCache.delete(liveCache.keys().next().value);
     send(res, 200, body, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
   } catch (e) {
-    send(res, 200, JSON.stringify({ error: 'NHTSA did not answer', since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
+    send(res, 200, JSON.stringify({ error: 'NHTSA did not answer', status: e?.status || null, since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
   }
 }
 

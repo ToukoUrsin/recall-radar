@@ -104,6 +104,7 @@ table.fleet .chip.hot{background:#fdecec;color:#b4232a;border-radius:99px;paddin
  .prf{grid-template-columns:1fr} .pb{grid-template-columns:110px 1fr 52px} .cols{grid-template-columns:1fr}
  .tl-labels .lab-train{font-size:0} .tl-labels .lab-train::after{content:'Training years';font-size:12px}
  .replay{padding:16px}
+ .quote:empty{min-height:0;margin-top:0} .tl .axis{display:none} .tl-labels .lab-flag{font-size:0;overflow:visible} .tl-labels .lab-flag::after{content:'Flagged';font-size:12px}
 }
 @media (max-width:420px){ .brand{font-size:14px} .top nav a{padding:6px 6px;font-size:12.5px} .stage{height:380px} .tbl th,.tbl td{padding:8px 6px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -41,3 +41,15 @@ nums['drift_2025'] = {'months': len(_i25), 'model_min_pct': min(_mp['model'][i] 
 print('drift 2025', nums['drift_2025'])
 json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
 json.dump(nums, open('numbers.json', 'w'), indent=1)
+
+# ---- how clustered the backtest hits are: one recall campaign can count on many monthly lists and several model years
+_bt = json.load(open(f'{OUT}/backtest.json'))['months']
+_camps = [t[5][0] for m_ in _bt for t in m_['top'] if t[5]]
+_named = [c_ for c_ in _camps if c_]
+from collections import Counter as _Counter
+_cc = _Counter(_named)
+nums['hit_clustering'] = {'hits': len(_camps), 'campaigns': len(_cc), 'hits_without_campaign_match': len(_camps) - len(_named),
+                          'top_campaign': (_cc.most_common(1)[0][0] if _cc else None), 'top_campaign_hits': (_cc.most_common(1)[0][1] if _cc else 0)}
+print('hit clustering', json.dumps(nums['hit_clustering']))
+json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
+json.dump(nums, open('numbers.json', 'w'), indent=1)
