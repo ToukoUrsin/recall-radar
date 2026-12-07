@@ -55,6 +55,7 @@ function serveFile(req, res, file) {
   fs.createReadStream(file).pipe(res);
 }
 
+let liveDown = { t: 0, status: null };
 async function live(q, res) {
   const make = (q.get('make') || '').slice(0, 40), model = (q.get('model') || '').slice(0, 60), year = (q.get('year') || '').replace(/\D/g, '').slice(0, 4);
   if (!make || !model || !year) return send(res, 400, JSON.stringify({ error: 'make, model, year required' }), { 'Content-Type': 'application/json' });
@@ -64,8 +65,10 @@ async function live(q, res) {
   const url = `https://api.nhtsa.gov/complaints/complaintsByVehicle?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&modelYear=${year}`;
   const t0 = Date.now();
   try {
-    let r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(8000) });
-    if (!r.ok) { await new Promise((ok) => setTimeout(ok, 400)); r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(8000) }); }
+    if (Date.now() - (liveDown.t || 0) < 120e3) { const e = new Error('nhtsa down'); e.status = liveDown.status; throw e; }   // NHTSA failed for everyone in the last 2 min: answer at once
+    let r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok && r.status >= 500) { await new Promise((ok) => setTimeout(ok, 300)); r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'recall-radar/1.0' }, signal: AbortSignal.timeout(4000) }); }
+    if (r.status >= 500) liveDown = { t: Date.now(), status: r.status };
     if (!r.ok) { const e = new Error('nhtsa ' + r.status); e.status = r.status; throw e; }
     const j = await r.json();
     const items = (j.results || []).map((x) => {

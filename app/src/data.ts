@@ -23,7 +23,7 @@ export const monthLabel = (i: number, long = false) => `${MON[((i % 12) + 12) % 
 export const monthOf = (iso: string) => (+iso.slice(0, 4) - 2019) * 12 + (+iso.slice(5, 7) - 1);
 export const fmtDate = (iso: string) => { const d = iso.replace(/-/g, ''); return `${+d.slice(6, 8)} ${MON[+d.slice(4, 6) - 1]} ${d.slice(0, 4)}`; };
 export const fmtN = (n: number) => n.toLocaleString('en-US');
-export const title = (s: string) => s.replace(/\w\S*/g, (w) => (w === 'KIA' ? 'Kia' : /\d/.test(w) || /^[A-Z]{1,3}(-[A-Z0-9]{1,3})?$/.test(w) ? w : w[0] + w.slice(1).toLowerCase()));
+export const title = (s: string) => s.replace(/\w\S*/g, (w) => (w === 'KIA' ? 'Kia' : /\d/.test(w) ? w : w.split('-').map((p) => (!p || (/^[A-Z]{1,3}$/.test(p) && !/^(TO|OF|AND|THE|ON|IN|AT|BY)$/.test(p)) ? p : p[0] + p.slice(1).toLowerCase())).join('-')));
 export const campLabel = (c: string) => c.replace(/^(\d\d)([VETC])(\d{3})\d{3}$/, '$1$2-$3');
 
 const TRUCK = /F-?150|F-?250|F-?350|F-?450|SUPER DUTY|SILVERADO|SIERRA|^RAM|\b1500\b|\b2500\b|\b3500\b|TACOMA|TUNDRA|RANGER|COLORADO|CANYON|FRONTIER|TITAN|GLADIATOR|RIDGELINE|MAVERICK|CYBERTRUCK|SANTA CRUZ|LIGHTNING|R1T|HUMMER|PICKUP|DAKOTA/;

@@ -187,16 +187,16 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
   (document.getElementById('vinForm') as HTMLFormElement).onsubmit = async (e) => {
     e.preventDefault();
     const vin = (document.getElementById('vinIn') as HTMLInputElement).value.trim().toUpperCase(), vm = document.getElementById('vinMsg')!;
-    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
     vm.textContent = 'Asking NHTSA…';
     try {
       const d = (await fetch('/api/vins?v=' + vin).then((r) => r.json())).results?.[0];
-      if (d?.make && d?.year && !d?.model) { vm.textContent = `NHTSA decodes only part of this VIN (a ${d.year} ${title(d.make)}, model unknown). Check the VIN, or pick the car below.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
-      if (!d?.make || !d?.year) { vm.textContent = 'NHTSA could not decode this VIN.'; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (d?.make && d?.year && !d?.model) { vm.textContent = `NHTSA decodes only part of this VIN (a ${d.year} ${title(d.make)}, model unknown). Check the VIN, or pick the car below.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
+      if (!d?.make || !d?.year) { vm.textContent = 'NHTSA could not decode this VIN.'; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
       const { list, key } = mergeMakes(I);
       const mk = list.find(([m]) => key(m) === key(d.make)); const md = mk?.[1].find(([m]) => key(m) === key(d.model || '')) || mk?.[1].find(([m]) => key(d.model || '').startsWith(key(m)) || key(m).startsWith(key(d.model || '')));
-      if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
-      if (!md[2].includes(String(d.year))) { vm.textContent = `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}. We have no complaint data for that model year (we cover 2012+ with complaints on file).`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
+      if (!md[2].includes(String(d.year))) { vm.textContent = `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}. We have no complaint data for that model year (we cover 2012+ with complaints on file).`; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
       vinNote = [vin, `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}.`];
       location.hash = `#/car/${md[1]}/${d.year}`;
     } catch { vm.textContent = 'VIN lookup did not answer; try again.'; }
