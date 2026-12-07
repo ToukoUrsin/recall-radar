@@ -233,6 +233,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
       <div class="car-sum">${fmtN(yd.total)} complaints since 2015 · ${camps.length} recall${camps.length === 1 ? '' : 's'}</div>
       <div class="status ${now.length ? 'hot' : ''}">${now.length ? `<b>On the watch list now:</b> ${now.map(([k]) => ZONE_NAME[k] || k).join(', ')}` : ever.length ? `Not on this month's watch list. Flagged before: ${ever.map(([k]) => ZONE_NAME[k] || k).join(', ')}.` : 'Never on the watch list since scoring began in 2022.'}</div>
       ${(now.length || ever.length) && yd.recalls?.length ? `<p class="muted fine">A part can stay on the list after a recall: owners often keep filing complaints, and follow-up recalls of the same part are common (the model counts them as hits).</p>` : ''}
+      <p class="fine"><a class="small-link" href="/feed.xml?make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${year}" target="_blank" rel="noopener">Follow this car (RSS)</a> <span class="muted">· updates when the monthly list is refreshed</span></p>
       <div class="car3d small" id="car3d"></div>
       <div class="legend"><span><i class="lg red"></i>On the watch list</span><span><i class="lg amber"></i>Many complaints</span><span><i class="lg grey"></i>Few complaints</span></div>
       <p class="muted fine car3d-note">${NONCAR.has(make.toUpperCase()) ? 'A generic car shape standing in for this vehicle, which is not a car.' : `A generic ${bodyFor(model) === 'suv' ? 'SUV' : bodyFor(model)} shape, not this exact car.`} Each dot is a part area; bigger means more complaints.</p>
@@ -257,7 +258,7 @@ function renderCar(el: HTMLElement, make: string, model: string, year: string, y
           </div></details>`;
       }).join('') : '<p class="muted">No complaints since 2019 for this year.</p>'}</div>
       ${camps.length ? `<details class="allrc"><summary>All ${camps.length} NHTSA recall${camps.length === 1 ? '' : 's'} for this car</summary><ul>${camps.map((c) => `<li><b>${fmtDate(c.d)}</b> · ${campLabel(c.id)} · ${c.zones.map((z) => ZONE_NAME[z] || 'Other parts').join(', ')} · ${fmtN(c.n)} vehicles<div class="muted fine">${esc(title(c.comp))}</div></li>`).join('')}</ul></details>` : ''}
-      <p class="muted fine">Bars: complaints per month since Jan 2019. Red bars and the red strip below: months Recall Radar had this part on its top-100 list (scoring began Jan 2022). Dark lines: recalls.</p>
+      <p class="muted fine">Bars: complaints per month since Jan 2019. Red bars and the red strip below: months Recall Radar had this part on its top-100 list (lists start Jan 2022; the backtest uses only the 2023–2025 lists, because 2022 labels overlap training). Dark lines: recalls.</p>
     </div>
   </div>`;
   let cv: CarViewT | null = null; let alive = true;
