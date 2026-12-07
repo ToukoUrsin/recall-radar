@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T00:30Z",
+ "generated_at": "2026-12-07T01:05Z",
  "data_as_of": "2026-11",
  "complaints_used": 981437,
  "cars_zones_tracked": 93460,
@@ -478,7 +478,7 @@
     "2023-01-27"
    ]
   ],
-  "recall_part": "A-pillar and roof trim"
+  "recall_part": "A-pillar trim clips"
  },
  "feature_use_pct": [
   [
@@ -685,6 +685,12 @@
   "campaigns": 134,
   "hits_without_campaign_match": 5,
   "top_campaign": "24V153000",
-  "top_campaign_hits": 51
+  "top_campaign_hits": 51,
+  "precision_without_top_campaign_pct": {
+   "model": 20.7,
+   "count": 14.0,
+   "surprise": 12.7,
+   "no_complaints": 16.0
+  }
  }
 }

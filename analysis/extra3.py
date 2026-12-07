@@ -53,3 +53,22 @@ nums['hit_clustering'] = {'hits': len(_camps), 'campaigns': len(_cc), 'hits_with
 print('hit clustering', json.dumps(nums['hit_clustering']))
 json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
 json.dump(nums, open('numbers.json', 'w'), indent=1)
+
+# ---- the same backtest without the most-repeated campaign (one recall counted on many lists and model years)
+_top = nums['hit_clustering']['top_campaign']; _recc = {}
+for ci_, rc_, cn_ in zip(r.cell.values, r.rc, r.CAMPNO.values): _recc.setdefault(int(ci_), []).append((rc_, cn_))
+_ex = {k: [] for k in methods}
+for m in months:
+    sel = np.where(Mte == m)[0]; t0 = mstart(m); t1 = t0 + pd.Timedelta(days=365)
+    for k, v in methods.items():
+        top = sel[np.argsort(-v[sel])[:K]]; n = 0
+        for t in top:
+            if not yte[t]: continue
+            cs = {cn_ for rc_, cn_ in _recc.get(int(Ite[t]), []) if t0 <= rc_ < t1}
+            if cs and cs <= {_top}: continue
+            n += 1
+        _ex[k].append(n / K)
+nums['hit_clustering']['precision_without_top_campaign_pct'] = {k: round(100 * float(np.mean(v)), 1) for k, v in _ex.items()}
+print('without top campaign', nums['hit_clustering'])
+json.dump(nums, open(f'{OUT}/numbers.json', 'w'), indent=1)
+json.dump(nums, open('numbers.json', 'w'), indent=1)

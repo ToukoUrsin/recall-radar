@@ -77,7 +77,7 @@ if on:
     fi = first_inv.get((f"{fl['make']}|{fl['model']}|{fl['year']}", fl['zone']))
     fl['first_investigation_opened'] = None if fi is None else str(fi.date())
     fl['investigations'] = inv_acts.get((f"{fl['make']}|{fl['model']}|{fl['year']}", fl['zone']), [])
-fl['part'] = 'Body, doors & latches'; fl['part_short'] = 'Body'; fl['recall_part'] = 'A-pillar and roof trim'   # the model scores the zone; the recall named the trim
+fl['part'] = 'Body, doors & latches'; fl['part_short'] = 'Body'; fl['recall_part'] = 'A-pillar trim clips'   # the model scores the zone; the recall named the trim
 # ---- this month's watch list: which entries NHTSA has already opened an investigation on (same make, model, year, part area)
 _t = pd.Timestamp(mstart(mcur)); _open = inv['CDATE'].fillna('').astype(str).str.strip().isin(['', 'nan'])
 _ia = {}
