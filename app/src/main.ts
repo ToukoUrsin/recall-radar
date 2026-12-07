@@ -54,6 +54,7 @@ async function home() {
     </div>
     <div class="stage">
       <div class="car3d" id="hero3d"></div>
+      <div class="stage-note">Generic 3D SUV, not the real car</div>
       <div class="story">
         <div class="story-car">${F.year} ${esc(title(F.make))} ${esc(title(F.model))} · <b>${esc(F.part)}</b></div>
         <div class="story-month" id="sMonth">Jan 2019</div>
@@ -189,6 +190,8 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
     const vin = (document.getElementById('vinIn') as HTMLInputElement).value.replace(/\s+/g, '').toUpperCase(), vm = document.getElementById('vinMsg')!;
     document.querySelectorAll('.carnote').forEach((x) => x.remove());
     if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
+    const vv = (c: string) => /\d/.test(c) ? +c : 'ABCDEFGH'.includes(c) ? 'ABCDEFGH'.indexOf(c) + 1 : 'JKLMN'.includes(c) ? 'JKLMN'.indexOf(c) + 1 : c === 'P' ? 7 : c === 'R' ? 9 : 'STUVWXYZ'.indexOf(c) + 2;
+    const sum = [...vin].reduce((a, c, i) => a + vv(c) * [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2][i], 0) % 11, ckOk = (sum === 10 ? 'X' : String(sum)) === vin[8];
     vm.textContent = 'Asking NHTSA…';
     try {
       const d = (await fetch('/api/vins?v=' + vin).then((r) => r.json())).results?.[0];
@@ -198,7 +201,7 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
       const mk = list.find(([m]) => key(m) === key(d.make)); const md = mk?.[1].find(([m]) => key(m) === key(d.model || '')) || mk?.[1].find(([m]) => key(d.model || '').startsWith(key(m)) || key(m).startsWith(key(d.model || '')));
       if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
       if (!md[2].includes(String(d.year))) { vm.textContent = `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}. We have no complaint data for that model year (we cover 2012+ with complaints on file).`; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
-      vinNote = [vin, `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}.`];
+      vinNote = [vin, `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}.${ckOk ? '' : ' Its check digit (9th character) does not match, so it may contain a typo.'}`];
       location.hash = `#/car/${md[1]}/${d.year}`;
     } catch { vm.textContent = 'VIN lookup did not answer; try again.'; }
   };
