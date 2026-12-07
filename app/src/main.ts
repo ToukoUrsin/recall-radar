@@ -187,20 +187,21 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
   (document.getElementById('vinForm') as HTMLFormElement).onsubmit = async (e) => {
     e.preventDefault();
     const vin = (document.getElementById('vinIn') as HTMLInputElement).value.trim().toUpperCase(), vm = document.getElementById('vinMsg')!;
-    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; document.getElementById('carBody')!.innerHTML = ''; return; }
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
     vm.textContent = 'Asking NHTSA…';
     try {
       const d = (await fetch('/api/vins?v=' + vin).then((r) => r.json())).results?.[0];
-      if (!d?.make || !d?.year) { vm.textContent = 'NHTSA could not decode this VIN.'; document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (d?.make && d?.year && !d?.model) { vm.textContent = `NHTSA decodes only part of this VIN (a ${d.year} ${title(d.make)}, model unknown). Check the VIN, or pick the car below.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (!d?.make || !d?.year) { vm.textContent = 'NHTSA could not decode this VIN.'; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
       const { list, key } = mergeMakes(I);
       const mk = list.find(([m]) => key(m) === key(d.make)); const md = mk?.[1].find(([m]) => key(m) === key(d.model || '')) || mk?.[1].find(([m]) => key(d.model || '').startsWith(key(m)) || key(m).startsWith(key(d.model || '')));
-      if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; document.getElementById('carBody')!.innerHTML = ''; return; }
-      if (!md[2].includes(String(d.year))) { vm.textContent = `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}. We have no complaint data for that model year (we cover 2012+ with complaints on file).`; document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
+      if (!md[2].includes(String(d.year))) { vm.textContent = `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}. We have no complaint data for that model year (we cover 2012+ with complaints on file).`; if (document.getElementById('carBody')!.querySelector('.car-grid')) document.getElementById('carBody')!.innerHTML = ''; return; }
       vinNote = [vin, `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}.`];
       location.hash = `#/car/${md[1]}/${d.year}`;
     } catch { vm.textContent = 'VIN lookup did not answer; try again.'; }
   };
-  if (vinNote) { (document.getElementById('vinIn') as HTMLInputElement).value = vinNote[0]; document.getElementById('vinMsg')!.textContent = vinNote[1]; vinNote = null; }
+  if (vinNote) { (document.getElementById('vinIn') as HTMLInputElement).value = vinNote[0]; document.getElementById('vinMsg')!.textContent = vinNote[1]; vinNote = null; } else if (/decodes this VIN as/.test(document.getElementById('vinMsg')?.textContent || '')) { document.getElementById('vinMsg')!.textContent = ''; (document.getElementById('vinIn') as HTMLInputElement).value = ''; }
   if (!cur || !year) return;
   const v = await getVehicle(cur.sl); const yd = v.years[year];
   renderCar(document.getElementById('carBody')!, v.make, v.model, year, yd, I, N, zoneOpen);
@@ -472,7 +473,7 @@ async function fleetPage() {
     return findCar(m[1], mk[0], rest.slice(i).trim());
   };
   const run = async () => {
-    const raw = ta.value.split(/\n/).map((s) => s.trim()).filter(Boolean), all = [...new Set(raw.map((s) => s.toUpperCase()))].map((u) => raw.find((s) => s.toUpperCase() === u)!), dups = raw.length - all.length, lines = all.slice(0, 50);
+    const raw = ta.value.split(/\n/).map((s) => s.trim()).filter(Boolean), all = raw.filter((s, i) => !/^[A-HJ-NPR-Z0-9]{17}$/i.test(s) || raw.findIndex((t) => t.toUpperCase() === s.toUpperCase()) === i), dups = raw.length - all.length, lines = all.slice(0, 50);
     if (busy) return; busy = true; go.disabled = true;
     try { sessionStorage.setItem('fleetIn', ta.value); } catch {}
     if (!lines.length) { msg.textContent = 'Paste at least one VIN or "year make model" line.'; busy = false; go.disabled = false; return; }
@@ -482,7 +483,7 @@ async function fleetPage() {
     if (vins.length) {
       try {
         const j = await fetch('/api/vins?v=' + vins.map((r) => r.input.toUpperCase()).join(',')).then((r) => r.json());
-        vins.forEach((r, i) => { const d = j.results?.[i]; r.vin = r.input.toUpperCase(); if (!d || !d.make || !d.year) { r.note = 'NHTSA could not decode this VIN'; return; } const c = findCar(d.year, d.make, d.model); if (c) r.car = c as any; else r.note = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data`; });
+        vins.forEach((r, i) => { const d = j.results?.[i]; r.vin = r.input.toUpperCase(); if (!d || !d.make || !d.year) { r.note = 'NHTSA could not decode this VIN'; return; } if (!d.model) { r.note = `NHTSA decodes only part of this VIN (${d.year} ${title(d.make)}, model unknown)`; return; } const c = findCar(d.year, d.make, d.model); if (c) r.car = c as any; else r.note = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data`; });
       } catch { vins.forEach((r) => (r.note = 'VIN decoding did not answer; try again')); }
     }
     for (const r of rows) if (!r.vin && !r.note) { const c = parseLine(r.input); if (c) r.car = c as any; else r.note = 'Not recognised: use a VIN or "year make model"'; }
@@ -494,7 +495,7 @@ async function fleetPage() {
       r.recalls = new Set(yd.recalls.map((x) => x[0])).size; r.complaints = yd.total;
     }));
     const flagged = rows.filter((r) => r.flags?.length).length, ok = rows.filter((r) => r.car).length;
-    msg.textContent = [all.length > 50 ? `Checked the first 50 of ${all.length} lines.` : '', dups ? `Skipped ${dups} duplicate line${dups > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
+    msg.textContent = [all.length > 50 ? `Checked the first 50 of ${all.length} lines.` : '', dups ? `Skipped ${dups} duplicate VIN${dups > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
     busy = false; go.disabled = false;
     out.innerHTML = `<p class="fleet-sum"><b>${flagged} of ${ok}</b> vehicles have a part on this month's watch list${ok < rows.length ? ` · ${rows.length - ok} not matched` : ''}.</p>
       <div class="fleet-wrap"><table class="fleet"><thead><tr><th>Vehicle</th><th>On the watch list now</th><th>NHTSA recalls</th><th>Complaints</th></tr></thead><tbody>${rows.map((r) => r.car ? `<tr class="${r.flags?.length ? 'hot' : ''}"><td><a href="#/car/${r.car.sl}/${r.car.yr}">${r.car.yr} ${esc(title(r.car.mk))} ${esc(title(r.car.md))}</a>${r.vin ? `<div class="muted fine mono">${esc(r.vin)}</div>` : ''}</td><td>${r.flags!.length ? r.flags!.map((f) => `<span class="chip hot">${ZONE_NAME[f.z] || f.z} #${f.rank}</span>`).join(' ') : '<span class="muted">No</span>'}</td><td>${r.recalls}</td><td>${fmtN(r.complaints!)}</td></tr>` : `<tr class="miss"><td>${esc(r.input.slice(0, 40))}</td><td colspan="3" class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody></table></div>
