@@ -81,7 +81,7 @@ async function live(q, res) {
     if (liveCache.size > 2000) liveCache.delete(liveCache.keys().next().value);
     send(res, 200, body, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' });
   } catch (e) {
-    send(res, 200, JSON.stringify({ error: 'NHTSA did not answer', status: e?.status || null, since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
+    send(res, e?.status >= 500 ? e.status : 502, JSON.stringify({ error: 'NHTSA did not answer', status: e?.status || null, since: SINCE.toISOString().slice(0, 10) }), { 'Content-Type': 'application/json' });
   }
 }
 
@@ -111,5 +111,6 @@ http.createServer((req, res) => {
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'no');
   if (fs.existsSync(file) && fs.statSync(file).isFile()) return serveFile(req, res, file);
   if (p.startsWith('/data/') || p.startsWith('/assets/') || p.startsWith('/models/') || p.startsWith('/api/')) return send(res, 404, 'not found');
+  if (p !== '/' && p !== '/index.html') return send(res, 404, '<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;margin:40px">Nothing here. <a href="/">Recall Radar</a></p>', { 'Content-Type': 'text/html; charset=utf-8' });
   serveFile(req, res, path.join(ROOT, 'index.html'));
 }).listen(PORT, '0.0.0.0', () => console.log('recall-radar on', PORT, 'since', SINCE.toISOString().slice(0, 10)));

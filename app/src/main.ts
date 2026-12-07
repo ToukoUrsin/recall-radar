@@ -168,7 +168,7 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
       <label><span>Model</span><select id="pModel" ${cur ? '' : 'disabled'}><option value="">Choose…</option>${mdl.map(([md, sl]) => `<option value="${sl}" ${sl === cur?.sl ? 'selected' : ''}>${esc(title(md))}</option>`).join('')}</select></label>
       <label><span>Year</span><select id="pYear" ${cur ? '' : 'disabled'}>${(cur?.ys || []).map((y) => `<option ${y === year ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
     </div>
-    <form class="vinrow" id="vinForm"><span class="muted">or paste a VIN</span><input id="vinIn" maxlength="17" spellcheck="false" autocomplete="off" placeholder="17 characters"><button class="btn ghost" type="submit">Look up</button><span class="muted fine" id="vinMsg"></span></form>
+    <form class="vinrow" id="vinForm"><span class="muted">or paste a VIN</span><input id="vinIn" maxlength="40" spellcheck="false" autocomplete="off" placeholder="17 characters"><button class="btn ghost" type="submit">Look up</button><span class="muted fine" id="vinMsg"></span></form>
     ${note ? `<p class="carnote">${note}</p>` : ''}
     <p class="muted fine notlisted">Not listed? We include model years 2012 and newer with at least 5 complaints filed since 2019, plus every car on this month's watch list.</p>
     ${cur ? '' : `<div class="popular"><span class="muted">Most complained about:</span>${popular.map((p) => `<a class="pill" href="#/car/${p.sl}">${esc(title(p.mk))} ${esc(title(p.md))}</a>`).join('')}</div>`}
@@ -186,7 +186,8 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
   pYear.onchange = () => { location.hash = `#/car/${cur!.sl}/${pYear.value}`; };
   (document.getElementById('vinForm') as HTMLFormElement).onsubmit = async (e) => {
     e.preventDefault();
-    const vin = (document.getElementById('vinIn') as HTMLInputElement).value.trim().toUpperCase(), vm = document.getElementById('vinMsg')!;
+    const vin = (document.getElementById('vinIn') as HTMLInputElement).value.replace(/\s+/g, '').toUpperCase(), vm = document.getElementById('vinMsg')!;
+    document.querySelectorAll('.carnote').forEach((x) => x.remove());
     if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) { vm.textContent = 'A VIN has 17 letters and digits (no I, O or Q).'; if (document.getElementById('carBody')!.querySelector('.car-grid')) { sessionStorage.setItem('carNote', vm.textContent || ''); location.hash = '#/car'; } return; }
     vm.textContent = 'Asking NHTSA…';
     try {
@@ -495,7 +496,7 @@ async function fleetPage() {
       r.recalls = new Set(yd.recalls.map((x) => x[0])).size; r.complaints = yd.total;
     }));
     const flagged = rows.filter((r) => r.flags?.length).length, ok = rows.filter((r) => r.car).length;
-    msg.textContent = [all.length > 50 ? `Checked the first 50 of ${all.length} lines.` : '', dups ? `Skipped ${dups} duplicate VIN${dups > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
+    msg.textContent = [all.length > 50 ? `Checked the first 50 of ${all.length} lines.` : '', dups ? `Skipped ${dups} duplicate VIN${dups > 1 ? 's' : ''}.` : '', lines.some((s, i) => !/^[A-HJ-NPR-Z0-9]{17}$/i.test(s) && lines.findIndex((t) => t.toUpperCase() === s.toUpperCase()) !== i) ? 'Repeated model lines count as separate vehicles.' : ''].filter(Boolean).join(' ');
     busy = false; go.disabled = false;
     out.innerHTML = `<p class="fleet-sum"><b>${flagged} of ${ok}</b> vehicles have a part on this month's watch list${ok < rows.length ? ` · ${rows.length - ok} not matched` : ''}.</p>
       <div class="fleet-wrap"><table class="fleet"><thead><tr><th>Vehicle</th><th>On the watch list now</th><th>NHTSA recalls</th><th>Complaints</th></tr></thead><tbody>${rows.map((r) => r.car ? `<tr class="${r.flags?.length ? 'hot' : ''}"><td><a href="#/car/${r.car.sl}/${r.car.yr}">${r.car.yr} ${esc(title(r.car.mk))} ${esc(title(r.car.md))}</a>${r.vin ? `<div class="muted fine mono">${esc(r.vin)}</div>` : ''}</td><td>${r.flags!.length ? r.flags!.map((f) => `<span class="chip hot">${ZONE_NAME[f.z] || f.z} #${f.rank}</span>`).join(' ') : '<span class="muted">No</span>'}</td><td>${r.recalls}</td><td>${fmtN(r.complaints!)}</td></tr>` : `<tr class="miss"><td>${esc(r.input.slice(0, 40))}</td><td colspan="3" class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody></table></div>
