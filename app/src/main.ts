@@ -15,6 +15,8 @@ const pct = (x: number) => `${x.toFixed(1)}%`;
 const calm = (s: string) => { const letters = s.replace(/[^A-Za-z]/g, ''); if (!letters || letters.replace(/[^A-Z]/g, '').length / letters.length < 0.7) return s; return s.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bi\b/g, 'I').replace(/\b(abs|esc|nhtsa|ram|vin|ford|gm|dealer's)\b/gi, (w) => (w.length <= 5 ? w.toUpperCase() : w)); };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+let vinNote: [string, string] | null = null; // set by the VIN lookup, shown once on the car page it opens
+
 function shell(active: string, body: string) {
   app.innerHTML = h`
   <header class="top"><a class="brand" href="#/"><i></i>Recall Radar</a>
@@ -191,9 +193,11 @@ async function carPage(slug?: string, year?: string, zoneOpen?: string) {
       const { list, key } = mergeMakes(I);
       const mk = list.find(([m]) => key(m) === key(d.make)); const md = mk?.[1].find(([m]) => key(m) === key(d.model || '')) || mk?.[1].find(([m]) => key(d.model || '').startsWith(key(m)) || key(m).startsWith(key(d.model || '')));
       if (!md) { vm.textContent = `${d.year} ${title(d.make)} ${title(d.model || '')}: not in our data.`; return; }
+      vinNote = [vin, `NHTSA decodes this VIN as a ${d.year} ${title(d.make)} ${title(d.model || md[0])}.`];
       location.hash = `#/car/${md[1]}/${d.year}`;
     } catch { vm.textContent = 'VIN lookup did not answer; try again.'; }
   };
+  if (vinNote) { (document.getElementById('vinIn') as HTMLInputElement).value = vinNote[0]; document.getElementById('vinMsg')!.textContent = vinNote[1]; vinNote = null; }
   if (!cur || !year) return;
   const v = await getVehicle(cur.sl); const yd = v.years[year];
   renderCar(document.getElementById('carBody')!, v.make, v.model, year, yd, I, N, zoneOpen);
@@ -408,6 +412,7 @@ async function lotPage() {
     }
   };
   lot = new Lot(el, cars, nM, hud);
+  if (/hold/.test(location.search)) (window as any).__lot = lot; // film capture only: lets a capture step find a car on screen
   view.dispose = () => lot?.dispose();
   const tip = $('lotTip');
   lot.onPick = (c, x, y) => {
